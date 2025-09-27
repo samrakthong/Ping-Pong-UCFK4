@@ -1,5 +1,14 @@
 /*
 Put your names, usernames, dates, description of the file etc here
+
+Names:
+Luke Stoltenberg, Sam Rakthong
+
+Student ID:
+lst143, tra86
+
+Date:
+27/9/2025
 */
 
 
@@ -12,7 +21,6 @@ int main (void)
 
     while (1)
     {
-        //test
 
 
     }

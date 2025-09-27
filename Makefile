@@ -1,6 +1,6 @@
 # File:   Makefile
-# Author: Put your name(s) and usercodes here
-# Date:   Put the date here
+# Author: Sam Rakthong tra86, Luke Stoltenberg lst143
+# Date:   27/9/2025
 # Descr:  Makefile for game
 
 # Definitions.

@@ -4,7 +4,7 @@ Put your names, usernames, dates, description of the file etc here
 Names:
 Luke Stoltenberg, Sam Rakthong
 
-Student ID:
+Usernames:
 lst143, tra86
 
 Date:

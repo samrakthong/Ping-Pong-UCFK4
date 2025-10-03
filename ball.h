@@ -16,6 +16,14 @@ Brief:
 #ifndef BALL_H
 #define BALL_H
 
+#include <stdint.h>
+
+typedef struct {
+    int8_t x;  // current x position
+    int8_t y;  // current y position
+    int8_t dx;  // x velocity
+    int8_t dy;  // y velocity
+} Ball_t;
 
 
 #endif

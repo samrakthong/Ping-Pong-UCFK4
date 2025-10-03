@@ -20,14 +20,14 @@ all: game.out
 system.o: ../../drivers/avr/system.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-navswitch.o: ../../drivers/navswitch.c ../../drivers/navswitch.h ../../drivers/avr/system.h \ 
+navswitch.o: ../../drivers/navswitch.c ../../drivers/navswitch.h ../../drivers/avr/system.h \
 			../../drivers/avr/delay.h ../../drivers/avr/pio.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
-tinygl.o: ../../utils/tinygl.c ../../utils/tinygl.h	../../drivers/avr/system.h \ 
+tinygl.o: ../../utils/tinygl.c ../../utils/tinygl.h	../../drivers/avr/system.h \
 			../../drivers/display.h ./../utils/font.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
@@ -38,7 +38,7 @@ display.o: ../../drivers/display.c ../../drivers/display.h ../../drivers/ledmat.
 font.o: ../../utils/font.c ../../utils/font.h ../../drivers/avr/system.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
-ledmat.o: ../../drivers/ledmat.c ../../drivers/ledmat.h ../../drivers/avr/pio.h	\ 
+ledmat.o: ../../drivers/ledmat.c ../../drivers/ledmat.h ../../drivers/avr/pio.h	\
 			../../drivers/avr/system.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 

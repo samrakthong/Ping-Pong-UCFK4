@@ -20,19 +20,18 @@ Contains functions related to initialising the paddle and its movement with the 
 #include "navswitch.h"
 #include "tinygl.h"
 
-#define PADDLE_SIZE 3
-#define PADDLE_X 4       // starting x position of the paddle 
-#define PADDLE_Y 3       // starting y position of the paddle
+#define PADDLE_SIZE 3    // paddle length
+#define PADDLE_X (TINYGL_WIDTH - 1)     // far right starting column of the paddle 
+#define PADDLE_Y ((TINYGL_HEIGHT - PADDLE_SIZE) / 2)    // centre starting row of the paddle
 
 typedef struct {
-    uint8_t x;
-    uint8_t y;
+    uint8_t x;      // fixed column position
+    uint8_t y;      // top row of paddle
 } Paddle_t;
 
-
-
-
-
+void paddle_init(Paddle_t* paddle);
+void paddle_move(Paddle_t* paddle);
+void paddle_draw(Paddle_t* paddle);
 
 
 #endif

@@ -22,7 +22,7 @@ Contains functions related to initialising the paddle and its movement with the 
 
 #define PADDLE_SIZE 3    // paddle length
 #define PADDLE_COL (TINYGL_WIDTH - 1)     // far right starting column of the paddle 
-#define PADDLE_START_ROW ((TINYGL_HEIGHT - PADDLE_SIZE) / 2)    // centre starting row of the paddle
+#define PADDLE_START_ROW (TINYGL_HEIGHT / 2)    // row for the centre of the paddle
 
 typedef struct {
     uint8_t x;      // fixed column position

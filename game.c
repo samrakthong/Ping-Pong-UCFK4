@@ -13,11 +13,19 @@ Date:
 
 
 #include "system.h"
+#include "pacer.h"
+#include "tinygl.h"
+#include "navswitch.h"
+#include "paddle.h"
+
+#define PACER_RATE 500
 
 int main (void)
 {
     system_init ();
-
+    navswitch_init();
+    tinygl_init (PACER_RATE);
+    pacer_init (PACER_RATE);
 
     while (1)
     {

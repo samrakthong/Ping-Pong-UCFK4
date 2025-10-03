@@ -25,5 +25,6 @@ typedef struct {
     int8_t dy;  // y velocity
 } Ball_t;
 
+void ball_init(Ball_t* ball);
 
 #endif

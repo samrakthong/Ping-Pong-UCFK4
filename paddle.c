@@ -10,9 +10,10 @@ Date:
 3/10/2025
 */
 
+#include "paddle.h"
 
-
-int paddle_y;
-
-
-
+void paddle_init(Paddle_t* paddle)
+{
+    paddle->x = PADDLE_COL;
+    paddle->y = PADDLE_START_ROW;
+}

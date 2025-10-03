@@ -17,3 +17,17 @@ void ball_init(Ball_t* ball)
     ball->x = 
 } 
 
+void ball_move(Ball_t* ball)
+{
+
+} 
+
+void ball_draw(Ball_t* ball) 
+{
+
+} 
+
+void wall_collision(Ball_t* ball) 
+{
+
+}

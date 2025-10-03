@@ -28,7 +28,7 @@ pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.
 	$(CC) -c $(CFLAGS) $< -o $@
 
 tinygl.o: ../../utils/tinygl.c ../../utils/tinygl.h	../../drivers/avr/system.h \
-			../../drivers/display.h ./../utils/font.h
+			../../drivers/display.h ../../utils/font.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 display.o: ../../drivers/display.c ../../drivers/display.h ../../drivers/ledmat.h \

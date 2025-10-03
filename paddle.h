@@ -16,7 +16,14 @@ Contains functions related to initialising the paddle and its movement with the 
 #ifndef PADDLE_H
 #define PADDLE_H
 
+#include <stdint.h>
+#include "navswitch.h"
+#include "tinygl.h"
 
+typedef struct {
+    uint8_t x;
+    uint8_t y;
+} Paddle_t;
 
 
 

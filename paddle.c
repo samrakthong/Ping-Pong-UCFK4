@@ -28,6 +28,13 @@ void paddle_move(Paddle_t* paddle)
             paddle->y--;
         }
     }
+
+    // Move left
+    if (navswitch_push_event_p(NAVSWITCH_SOUTH)) {
+        if ((paddle->y + (PADDLE_SIZE / 2)) < (TINYGL_HEIGHT - 1)) {
+            paddle->y++;
+        }
+    }
 }
 
 void paddle_draw(Paddle_t* paddle)

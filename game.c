@@ -27,9 +27,18 @@ int main (void)
     tinygl_init (PACER_RATE);
     pacer_init (PACER_RATE);
 
-    while (1)
-    {
+    Paddle_t paddle;
+    paddle_init(&paddle);
 
+
+    while (1) {
+        pacer_wait();
+        tinygl_clear();
+
+        paddle_move(&paddle);
+        paddle_draw(&paddle);
+
+        tinygl_update();
 
     }
 }

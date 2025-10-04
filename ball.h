@@ -17,6 +17,11 @@ Brief:
 #define BALL_H
 
 #include <stdint.h>
+#include "tinygl.h"
+
+// Starting position (middle of the board)
+#define BALL_START_X (TINYGL_HEIGHT / 2)
+#define BALL_START_Y (TINYGL_WIDTH / 2)
 
 typedef struct {
     int8_t x;  // current x position
@@ -28,6 +33,6 @@ typedef struct {
 void ball_init(Ball_t* ball);
 void ball_move(Ball_t* ball);
 void ball_draw(Ball_t* ball);
-void wall_collision(Ball_t* ball);
+void side_wall_collision(Ball_t* ball);
 
 #endif

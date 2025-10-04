@@ -55,11 +55,17 @@ timer.o: ../../drivers/avr/timer.c ../../drivers/avr/timer.h ../../drivers/avr/s
 paddle.o: paddle.c paddle.h ../../drivers/navswitch.h ../../utils/tinygl.h  
 	$(CC) -c $(CFLAGS) $< -o $@
 
-game.o: game.c paddle.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h ../../drivers/navswitch.h
+ball.o: ball.c ball.h ../../utils/tinygl.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
+collision.o: collision.c collision.h paddle.h ball.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
+game.o: game.c paddle.h ball.h collision.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h ../../drivers/navswitch.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link: create ELF output file from object files.
-game.out: game.o system.o paddle.o navswitch.o pio.o tinygl.o display.o font.o ledmat.o pacer.o timer.o
+game.out: game.o system.o paddle.o ball.o collision.o navswitch.o pio.o tinygl.o display.o font.o ledmat.o pacer.o timer.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

@@ -17,7 +17,7 @@ Brief:
 void check_side_wall_bounce(Ball_t* ball) 
 {
     if ((ball->x <= 0) || (ball->x >= (TINYGL_WIDTH - 1))) {
-        ball->dx *= -ball->dx;
+        ball->dx = -ball->dx;
     }
 }
 

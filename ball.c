@@ -14,7 +14,7 @@ Date:
 
 void ball_init(Ball_t* ball)
 {
-    ball->x = BALL_START_X;   // start in middle column (col 3)
+    ball->x = BALL_START_X;  // start in middle column (col 3)
     ball->y = BALL_START_Y;  // start in middle row (row 4)
     ball->dx = -1;
     ball->dy = 0;

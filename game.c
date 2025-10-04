@@ -23,7 +23,7 @@ Date:
 #include <stdint.h>
 
 #define PACER_RATE 500
-#define GAME_RATE 10
+#define GAME_RATE 5
 
 int main (void)
 {
@@ -45,6 +45,7 @@ int main (void)
         tinygl_clear();
 
         paddle_move(&paddle);
+
         tick++;
         if (tick >= (PACER_RATE / GAME_RATE)) {
             tick = 0;

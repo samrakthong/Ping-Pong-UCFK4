@@ -31,7 +31,6 @@ int main(void)
     navswitch_init();
     tinygl_init(PACER_RATE);
     pacer_init(PACER_RATE);
-
     communication_init();   // IR comm setup
 
     Paddle_t paddle;

@@ -23,7 +23,7 @@ Date:
 #include <stdint.h>
 
 #define PACER_RATE 500
-#define GAME_RATE 5   // ball updates per second
+#define GAME_RATE 7   // ball updates per second
 
 int main(void)
 {

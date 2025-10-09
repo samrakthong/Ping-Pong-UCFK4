@@ -21,8 +21,8 @@ Contains functions related to initialising the paddle and its movement with the 
 #include "tinygl.h"
 
 #define PADDLE_SIZE 3    // paddle length
-#define PADDLE_START_COL (TINYGL_HEIGHT / 2)     // starting column for the centre of the paddle  
-#define PADDLE_ROW (TINYGL_WIDTH - 1)    // fixed row for the paddle
+#define PADDLE_X 4     // starting column for the centre of the paddle  
+#define PADDLE_Y 3    // fixed row for the paddle
 
 typedef struct {
     uint8_t x;      

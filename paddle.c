@@ -40,7 +40,7 @@ void paddle_move(Paddle_t* paddle)
 void paddle_draw(Paddle_t* paddle)
 {
     for (int8_t i = -(PADDLE_SIZE / 2); i <= (PADDLE_SIZE / 2); i++) {
-        tinygl_point_t point = {paddle->x + i, paddle->y;
+        tinygl_point_t point = {paddle->x + i, paddle->y};
         tinygl_draw_point(point, 1);
     }
 }

@@ -73,7 +73,7 @@ uint8_t communication_receive_ball(Ball_t* ball)
 
         // Spawn new ball on right edge moving left
         ball->x  = 0;
-        ball->y  = y;
+        ball->y  = -y;
         ball->dx = 1;
         ball->dy = dy;
 

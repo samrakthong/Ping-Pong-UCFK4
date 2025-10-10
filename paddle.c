@@ -14,8 +14,8 @@ Date:
 
 void paddle_init(Paddle_t* paddle)
 {
-    paddle->x = PADDLE_X;
-    paddle->y = PADDLE_Y;
+    paddle->x = PADDLE_COL;
+    paddle->y = PADDLE_START_ROW;
 }
 
 void paddle_move(Paddle_t* paddle)
@@ -39,10 +39,9 @@ void paddle_move(Paddle_t* paddle)
 
 void paddle_draw(Paddle_t* paddle)
 {
-    
-    tinygl_point_t point1 = {paddle->x, paddle->y - 1};
-    tinygl_point_t point2 = {paddle->x, paddle->y + 1};
-    tinygl_draw_line(point1, point2, 1);
-
+    for (int8_t i = -(PADDLE_SIZE / 2); i <= (PADDLE_SIZE / 2); i++) {
+        tinygl_point_t point = {paddle->x, paddle->y + i};
+        tinygl_draw_point(point, 1);
+    }
 }
 

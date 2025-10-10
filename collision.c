@@ -15,8 +15,14 @@ Date:
 
 void check_side_wall_bounce(Ball_t* ball) 
 {
+<<<<<<< HEAD
     if ((ball->x <= 0) || (ball->x >= (TINYGL_WIDTH - 1))) {
         ball->dx = -ball->dx;
+=======
+    // Bounce off left/right walls
+    if ((ball->y <= 0) || (ball->y >= (TINYGL_HEIGHT - 1))) {
+        ball->dy = -ball->dy;
+>>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
     }
 }
 
@@ -50,8 +56,13 @@ uint8_t check_miss(Ball_t* ball, Paddle_t* paddle)
 {
     // If ball reaches paddle column but outside paddle vertical span
     if (ball->x == paddle->x) {
+<<<<<<< HEAD
         if (ball->y < (paddle->y - (PADDLE_SIZE / 2)) || ball->y > (paddle->y + (PADDLE_SIZE / 2))) {
             return 1; // Missed ball
+=======
+        if (ball->y < (paddle->y - 1) || ball->y > (paddle->y + 1)) {
+            return 1; // missed paddle
+>>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
         }
     }
     return 0;

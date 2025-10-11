@@ -22,16 +22,23 @@ uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle)
 {
     // Ball reaches paddle's column (just before paddle)
     if (ball->x == (paddle->x - 1)) {
-        if (ball->y == paddle->y) {
+        if ((ball->y == 0 && paddle->y <= 1) || (ball->y == (TINYGL_HEIGHT - 1) && paddle->y >= (TINYGL_HEIGHT - 2))) {
+            ball->dx = -ball->dx;
+        }
+
+        // Centre hit
+        else if (ball->y == paddle->y) {
             ball->dx = -ball->dx;
             ball->dy = 0;
             return 1;
         } 
+        // Upper hit
         else if (ball->y == (paddle->y - 1)) {
             ball->dx = -ball->dx;
             ball->dy = -1;
             return 1;
         } 
+        // Lower hit
         else if (ball->y == (paddle->y + 1)) {
             ball->dx = -ball->dx;
             ball->dy = 1;

@@ -71,11 +71,8 @@ int main(void)
                     state = STATE_SELECT_HOST;
 
                     // Ball initial position
-                    ball.x = paddle.x - 1;
-                    ball.y = paddle.y;
-                    ball.dx = 0;
-                    ball.dy = 0; // use ball_init()
-
+                    ball_init(&ball, &paddle);
+                    
                     pio_output_low(HOST_LED_PIO);
                     winner_led_on = false;
                 }

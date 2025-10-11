@@ -54,6 +54,7 @@ uint8_t communication_receive_ball(Ball_t* ball)
         int8_t dy, y;
         decode_ball(data, &dy, &y);
 
+
         // Spawn new ball on right edge moving left
         ball->x  = 0;
         ball->y  = (TINYGL_HEIGHT - 1) - y;
@@ -62,4 +63,10 @@ uint8_t communication_receive_ball(Ball_t* ball)
 
         return 1;  // new ball received
     }
+}
+
+void communication_send_loss()
+{
+    char winner = 'W'
+    ir_uart_putc(data);
 }

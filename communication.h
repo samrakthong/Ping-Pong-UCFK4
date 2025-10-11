@@ -37,4 +37,7 @@ void communication_send_ball(Ball_t* ball);
      0 otherwise */
 uint8_t communication_receive_ball(Ball_t* ball);
 
+// Send a signal to the other board that they've won the game
+void communication_send_loss()
+
 #endif

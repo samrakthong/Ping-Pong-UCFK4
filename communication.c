@@ -37,18 +37,6 @@ void communication_send_ball(Ball_t* ball)
     ir_uart_putc(data);
 }
 
-// Send a WIN signal to opponent
-void communication_send_win(void)
-{
-    ir_uart_putc(COMM_END_ROUND); // opponent missed
-}
-
-// Send a LOSE signal to opponent
-void communication_send_lose(void)
-{
-    ir_uart_putc(COMM_END_GAME);  // optional: end game
-}
-
 // Receive ball data or signals
 uint8_t communication_receive_ball(Ball_t* ball, Paddle_t* paddle, bool received_from_host)
 {

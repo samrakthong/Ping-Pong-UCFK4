@@ -186,6 +186,7 @@ int main(void)
                     ball_owned_by_me = false;
                     tick = 0;
                     winner_led_on = false;
+                    is_host = false;
                     pio_output_low(HOST_LED_PIO);
 
                     state = STATE_INIT;

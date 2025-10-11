@@ -66,22 +66,26 @@ int main(void)
         switch (state) {
 
             case STATE_INIT:
-                // only press navswitch is you want to host
+                // If host button pressed
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
-                    is_host = true; // you are the host
+                    is_host = true;
+                    ir_uart_putc('H');  // Notify the other board
                     state = STATE_SELECT_HOST;
-
-                    // Ball initial position
                     ball_init(&ball, &paddle);
-                    
                     pio_output_low(HOST_LED_PIO);
                     winner_led_on = false;
-                } else if (ir_uart_read_ready_p()) { 
-                    // other board is host, you are reciever
-                    is_host = false;
-                    state = STATE_WAIT_SERVE;
+                }
+
+                // If we detect someone else becoming host
+                if (ir_uart_read_ready_p()) {
+                    char signal = ir_uart_getc();
+                    if (signal == 'H') {
+                        is_host = false;
+                        state = STATE_WAIT_SERVE;
+                    }
                 }
                 break;
+
 
             case STATE_SELECT_HOST:
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {

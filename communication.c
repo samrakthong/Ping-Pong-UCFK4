@@ -59,7 +59,7 @@ uint8_t communication_receive_ball(Ball_t* ball)
         ball->x  = 0;
         ball->y  = (TINYGL_HEIGHT - 1) - y;
         ball->dx = 1;
-        ball->dy = dy;  
+        ball->dy = -dy;  
 
         return 1;  // new ball received
     }

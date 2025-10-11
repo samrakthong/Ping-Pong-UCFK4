@@ -16,16 +16,14 @@ all: game.out
 
 
 # Compile: create object files from C source files.
-game.o: game.c ../../drivers/avr/system.h
-	$(CC) -c $(CFLAGS) $< -o $@
 
 system.o: ../../drivers/avr/system.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+navswitch.o: ../../drivers/navswitch.c ../../drivers/navswitch.h ../../drivers/avr/system.h \
+			../../drivers/avr/delay.h ../../drivers/avr/pio.h
+	$(CC) -c $(CFLAGS) $< -o $@
 
-
-# Link: create ELF output file from object files.
-game.out: game.o system.o
 pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
@@ -79,7 +77,8 @@ collision.o: collision.c collision.h paddle.h ball.h
 communication.o: communication.c communication.h ball.h ../../drivers/avr/ir_uart.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-game.o: game.c paddle.h ball.h collision.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h ../../drivers/navswitch.h
+game.o: game.c paddle.h ball.h collision.h communication.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h \
+		../../drivers/navswitch.h ../../drivers/avr/timer.h ../../drivers/avr/pio.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link: create ELF output file from object files.

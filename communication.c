@@ -65,8 +65,8 @@ uint8_t communication_receive_ball(Ball_t* ball)
     }
 }
 
-void communication_send_loss()
+void communication_send_loss(void)
 {
-    char winner = 'W'
-    ir_uart_putc(data);
+    char winner = 'W';
+    ir_uart_putc(winner);
 }

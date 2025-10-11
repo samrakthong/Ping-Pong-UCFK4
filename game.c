@@ -53,6 +53,7 @@ int main(void)
     GameState_t state = STATE_INIT;
     bool is_host = false;
     bool ball_in_play = false;
+    bool ball_owned_by_me = false;
     bool winner_led_on = false;
     uint16_t tick = 0;
 
@@ -67,11 +68,12 @@ int main(void)
                 // Press navswitch to become host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
                     is_host = true;
-                    ir_uart_putc('H');  // notify opponent
-                    state = STATE_SELECT_HOST;
                     ball_init(&ball, &paddle);
-                    pio_output_low(HOST_LED_PIO);
+                    ball_in_play = false;
+                    ball_owned_by_me = true;  // host starts with ball
                     winner_led_on = false;
+                    state = STATE_SELECT_HOST;
+                    pio_output_low(HOST_LED_PIO);
                 }
 
                 // Detect host signal from opponent
@@ -79,6 +81,7 @@ int main(void)
                     char signal = ir_uart_getc();
                     if (signal == 'H') {
                         is_host = false;
+                        ball_owned_by_me = false;
                         state = STATE_WAIT_SERVE;
                     }
                 }
@@ -87,23 +90,27 @@ int main(void)
             case STATE_SELECT_HOST:
                 paddle_move(&paddle);
 
+                // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
-                    // Serve the ball
                     ball.dx = -1;
                     ball.dy = 0;
                     ball_in_play = true;
+                    ball_owned_by_me = true;
                     state = STATE_PLAYING;
 
                     communication_send_ball(&ball);  // send once when serve
+                    ball_owned_by_me = false;        // transfer control after serve
                 }
                 break;
 
             case STATE_WAIT_SERVE:
                 paddle_move(&paddle);
 
-                if (ir_uart_read_ready_p()) {
+                // Wait for ball from host
+                if (!ball_owned_by_me && ir_uart_read_ready_p()) {
                     uint8_t recv = communication_receive_ball(&ball, &paddle, is_host);
                     if (recv == 1) {
+                        ball_owned_by_me = true;   // now this board owns the ball
                         ball_in_play = true;
                         state = STATE_PLAYING;
                     }
@@ -118,28 +125,45 @@ int main(void)
                     tick = 0;
 
                     if (ball_in_play) {
-                        ball_move(&ball);
-                        check_side_wall_bounce(&ball);
 
-                        // Check miss
-                        if (!check_paddle_hit(&ball, &paddle) && check_miss(&ball, &paddle)) {
-                            ball_in_play = false;
-                            state = STATE_GAME_OVER;
-                            winner_led_on = false;
+                        if (ball_owned_by_me) {
+                            // Move the ball
+                            ball_move(&ball);
+
+                            // Bounce off walls
+                            check_side_wall_bounce(&ball);
+
+                            // Check if it hits this board's paddle
+                            if (check_paddle_hit(&ball, &paddle)) {
+                                // Ball already bounced inside check_paddle_hit()
+                            }
+                            // Check if missed paddle
+                            else if (check_miss(&ball, &paddle)) {
+                                ball_in_play = false;
+                                ball_owned_by_me = false;
+                                state = STATE_GAME_OVER;
+                                winner_led_on = false;
+                            }
+
+                            // Send ball to opponent if it reaches their edge
+                            if ((is_host && ball.x <= 0) || (!is_host && ball.x >= TINYGL_WIDTH - 1)) {
+                                communication_send_ball(&ball);
+                                ball_owned_by_me = false; // transfer ownership
+                            }
                         }
-
-                        // Send ball to opponent when it reaches their side
-                        if ((is_host && ball.x <= 0) || (!is_host && ball.x >= 6)) {
-                            communication_send_ball(&ball);
+                        else {
+                            // Wait for ball from opponent
+                            uint8_t comm_result = communication_receive_ball(&ball, &paddle, is_host);
+                            if (comm_result == 1) {
+                                ball_owned_by_me = true;
+                                ball_in_play = true;
+                            } else if (comm_result == 2 || comm_result == 3) {
+                                // Opponent missed: we win
+                                ball_in_play = false;
+                                state = STATE_GAME_OVER;
+                                winner_led_on = true;
+                            }
                         }
-                    }
-
-                    uint8_t comm_result = communication_receive_ball(&ball, &paddle, is_host);
-                    if (comm_result == 2 || comm_result == 3) {
-                        // Opponent missed
-                        ball_in_play = false;
-                        state = STATE_GAME_OVER;
-                        winner_led_on = true;
                     }
                 }
                 break;
@@ -154,10 +178,12 @@ int main(void)
                     pio_output_low(HOST_LED_PIO);
                 }
 
+                // Reset game on push
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
                     paddle_init(&paddle);
                     ball_init(&ball, &paddle);
                     ball_in_play = false;
+                    ball_owned_by_me = false;
                     is_host = false;
                     tick = 0;
                     winner_led_on = false;

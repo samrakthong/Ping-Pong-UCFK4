@@ -133,6 +133,7 @@ int main(void)
                             if (check_paddle_hit(&ball, &paddle)) {
                                 // Ball already bounced inside check_paddle_hit()
                             }
+
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle)) {
                                 ir_uart_putc(COMM_END_ROUND);
@@ -143,11 +144,11 @@ int main(void)
                                 break;
                             }
 
-                            // Send ball to opponent if it reaches their edge
+                            // Send ball to opponent if it reaches our edge
                             if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {
                                 communication_send_ball(&ball);
                                 ball_owned_by_me = false; // transfer ownership
-                                ball_in_play = false;      // no ball locally now
+                                ball_in_play = true;      // no ball locally now
                             }
                         }
                         else {

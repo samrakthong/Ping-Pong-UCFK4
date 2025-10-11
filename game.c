@@ -66,8 +66,9 @@ int main(void)
         switch (state) {
 
             case STATE_INIT:
+                // only press navswitch is you want to host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
-                    is_host = true;
+                    is_host = true; // you are the host
                     state = STATE_SELECT_HOST;
 
                     // Ball initial position
@@ -75,6 +76,10 @@ int main(void)
                     
                     pio_output_low(HOST_LED_PIO);
                     winner_led_on = false;
+                } else if (ir_uart_read_ready_p()) { 
+                    // other board is host, you are reciever
+                    is_host = false;
+                    state = STATE_WAIT_SERVE;
                 }
                 break;
 

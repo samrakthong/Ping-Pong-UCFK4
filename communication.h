@@ -2,9 +2,7 @@
 
 Names:
 Luke Stoltenberg, Sam Rakthong
-
-Usernames:
-lst143, tra86
+Usernames: lst143, tra86
 
 Date:
 4/10/2025
@@ -18,23 +16,26 @@ Data transmission, encoding and decoding
 #define COMMUNICATION_H
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "ball.h"
+#include "paddle.h"
 #include "ir_uart.h"
 
 #define COMM_END_ROUND 127 // special code: round lost/won
 #define COMM_END_GAME 126  // special code: whole game ended
 
-// Initialise ball
+// Initialise IR communication
 void communication_init(void); 
 
 // Encodes the ball's dy and y values into a single char
 void communication_send_ball(Ball_t* ball);   
 
 /* Decodes the char into the ball's dy and y values
-returns 1 if new ball data was recieved and applied
-        2 if end-of-round signal received
-        3 if end-of-game signal received
-        0 otherwise*/
-uint8_t communication_receive_ball(Ball_t* ball);
+   Returns:
+     1 if new ball data was received and applied
+     2 if end-of-round signal received
+     3 if end-of-game signal received
+     0 otherwise */
+uint8_t communication_receive_ball(Ball_t* ball, Paddle_t* paddle, bool received_from_host);
 
 #endif

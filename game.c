@@ -1,27 +1,30 @@
 /*
-Put your names, usernames, dates, description of the file etc here
+Names:
+Luke Stoltenberg, Sam Rakthong
+Usernames:
+lst143, tra86
+Date:
+27/9/2025
 */
 
-
+#include "timer.h"
 #include "system.h"
-<<<<<<< HEAD
-=======
+#include "pio.h"
 #include "pacer.h"
 #include "tinygl.h"
 #include "navswitch.h"
 #include "paddle.h"
 #include "ball.h"
 #include "collision.h"
+#include "communication.h"
 
 #include <stdbool.h>
 #include <stdint.h>
 
+#define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)
 #define PACER_RATE 500
-#define GAME_RATE 5
-#define WIN_CHAR 'W'
-#define LOSE_CHAR 'L'
+#define GAME_RATE 15
 
-// Game states
 typedef enum {
     STATE_INIT,
     STATE_SELECT_HOST,
@@ -30,67 +33,136 @@ typedef enum {
     STATE_GAME_OVER
 } GameState_t;
 
-void display_char(char c) {
-    tinygl_clear();
-    tinygl_text(c);
-    tinygl_update();
-}
->>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
-
-int main (void)
+int main(void)
 {
-    system_init ();
-<<<<<<< HEAD
-=======
+    system_init();
     navswitch_init();
-    tinygl_init (PACER_RATE);
-    pacer_init (PACER_RATE);
+    tinygl_init(PACER_RATE);
+    pacer_init(PACER_RATE);
     communication_init();
+    timer_init();
+
+    // Configure host LED (blue) as output and ensure OFF initially
+    pio_config_set(HOST_LED_PIO, PIO_OUTPUT_LOW);
+    pio_output_low(HOST_LED_PIO);
 
     Paddle_t paddle;
     paddle_init(&paddle);
->>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
 
     Ball_t ball;
-    ball_init(&ball);
+    ball_init(&ball, &paddle);
 
-    uint16_t tick = 0;
-
-    bool is_host = false;
     GameState_t state = STATE_INIT;
+    bool is_host = false;
+    bool ball_in_play = false;
+    bool winner_led_on = false;  // track if this board won
     uint16_t tick = 0;
 
-<<<<<<< HEAD
-    while (1)
-    {
-
-=======
     while (1) {
         pacer_wait();
-        tinygl_clear();
         navswitch_update();
+        tinygl_clear();
 
-        paddle_move(&paddle);
+        switch (state) {
 
-        tick++;
-        if (tick >= (PACER_RATE / GAME_RATE)) {
-            tick = 0;
+            case STATE_INIT:
+                if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
+                    is_host = true;
+                    state = STATE_SELECT_HOST;
 
-            ball_move(&ball);
-            check_side_wall_bounce(&ball);
+                    // Ball initial position
+                    ball.x = paddle.x - 1;
+                    ball.y = paddle.y;
+                    ball.dx = 0;
+                    ball.dy = 0;
 
-            if (check_paddle_hit(&ball, &paddle)) {
-                // bounce handled inside collision
-            } else if (check_miss(&ball, &paddle)) {
-                // missed: reset ball (for now just reinit)
-                ball_init(&ball);
-            }
+                    pio_output_low(HOST_LED_PIO);
+                    winner_led_on = false;
+                }
+                break;
+
+            case STATE_SELECT_HOST:
+                if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
+                    ball.dx = -1;
+                    ball.dy = 0;
+                    ball_in_play = true;
+                    state = STATE_PLAYING;
+                } else if (!is_host) {
+                    state = STATE_WAIT_SERVE;
+                }
+                break;
+
+            case STATE_WAIT_SERVE:
+                if (ir_uart_read_ready_p()) {
+                    uint8_t recv = communication_receive_ball(&ball, &paddle, is_host);
+                    if (recv == 1) {
+                        ball_in_play = true;
+                        state = STATE_PLAYING;
+                    }
+                }
+                break;
+
+            case STATE_PLAYING:
+                paddle_move(&paddle);
+
+                tick++;
+                if (tick >= (PACER_RATE / GAME_RATE)) {
+                    tick = 0;
+
+                    if (ball_in_play) {
+                        ball_move(&ball);
+                        check_side_wall_bounce(&ball);
+
+                        if (!check_paddle_hit(&ball, &paddle) && check_miss(&ball, &paddle)) {
+                            // Missed: opponent wins
+                            ball_in_play = false;
+                            state = STATE_GAME_OVER;
+                            winner_led_on = false;  // this board lost
+                        }
+                    }
+
+                    uint8_t comm_result = communication_receive_ball(&ball, &paddle, is_host);
+                    if (comm_result == 2 || comm_result == 3) {
+                        // Opponent missed: this board wins
+                        ball_in_play = false;
+                        state = STATE_GAME_OVER;
+                        winner_led_on = true;   // this board won
+                    }
+                }
+                break;
+
+            case STATE_GAME_OVER:
+                tinygl_clear();
+
+                // Keep LED on if this board won
+                if (winner_led_on) {
+                    pio_output_high(HOST_LED_PIO);
+                } else {
+                    pio_output_low(HOST_LED_PIO);
+                }
+
+                if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
+                    // Reset game
+                    paddle_init(&paddle);
+                    ball_init(&ball, &paddle);
+                    ball_in_play = false;
+                    is_host = false;
+                    tick = 0;
+                    winner_led_on = false;
+
+                    pio_output_low(HOST_LED_PIO);
+
+                    state = STATE_INIT;
+                }
+                break;
         }
 
+        // Draw game objects
         paddle_draw(&paddle);
-        ball_draw(&ball);
->>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
+        if (ball_in_play) {
+            ball_draw(&ball);
+        }
 
-
+        tinygl_update();
     }
 }

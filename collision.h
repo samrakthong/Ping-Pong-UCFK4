@@ -1,17 +1,13 @@
 /*
-
 Names:
 Luke Stoltenberg, Sam Rakthong
-
 Usernames:
 lst143, tra86
-
 Date:
 4/10/2025
 
 Brief: 
 Collision handling for ball, paddle, and walls 
-
 */
 
 #ifndef COLLISION_H
@@ -21,9 +17,13 @@ Collision handling for ball, paddle, and walls
 #include "paddle.h"
 #include "ball.h"
 
-void check_side_wall_bounce(Ball_t* ball);                // bounce of side walls or detect
-uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle); // bounce if hit
-uint8_t check_miss(Ball_t* ball, Paddle_t* paddle);       // detect miss
+// Bounce off top/bottom walls
+void check_side_wall_bounce(Ball_t* ball);
 
+// Detect collision with paddle and bounce if hit
+uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle);
+
+// Detect if the ball missed the paddle
+uint8_t check_miss(Ball_t* ball, Paddle_t* paddle);
 
 #endif

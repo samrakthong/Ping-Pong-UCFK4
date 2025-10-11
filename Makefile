@@ -23,11 +23,9 @@ system.o: ../../drivers/avr/system.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 
-<<<<<<< HEAD
 
 # Link: create ELF output file from object files.
 game.out: game.o system.o
-=======
 pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.h 
 	$(CC) -c $(CFLAGS) $< -o $@
 
@@ -86,7 +84,6 @@ game.o: game.c paddle.h ball.h collision.h ../../drivers/avr/system.h ../../util
 
 # Link: create ELF output file from object files.
 game.out: game.o system.o paddle.o ball.o collision.o communication.o navswitch.o pio.o tinygl.o display.o font.o ledmat.o pacer.o timer.o ir_uart.o usart1.o timer0.o prescale.o
->>>>>>> 8fff8eb12b311249fe8e83c309a7bbf8f5e4b540
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

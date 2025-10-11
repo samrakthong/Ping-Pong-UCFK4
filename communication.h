@@ -18,7 +18,6 @@ Data transmission, encoding and decoding
 #include <stdint.h>
 #include <stdbool.h>
 #include "ball.h"
-#include "paddle.h"
 #include "ir_uart.h"
 
 #define COMM_END_ROUND 127 // special code: round lost/won
@@ -36,6 +35,6 @@ void communication_send_ball(Ball_t* ball);
      2 if end-of-round signal received
      3 if end-of-game signal received
      0 otherwise */
-uint8_t communication_receive_ball(Ball_t* ball, Paddle_t* paddle, bool received_from_host);
+uint8_t communication_receive_ball(Ball_t* ball);
 
 #endif

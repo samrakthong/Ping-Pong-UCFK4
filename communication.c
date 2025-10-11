@@ -38,7 +38,7 @@ void communication_send_ball(Ball_t* ball)
 }
 
 // Receive ball data or signals
-uint8_t communication_receive_ball(Ball_t* ball, Paddle_t* paddle, bool received_from_host)
+uint8_t communication_receive_ball(Ball_t* ball)
 {
     if (!ir_uart_read_ready_p()) {
         return 0;  // nothing to read
@@ -54,17 +54,11 @@ uint8_t communication_receive_ball(Ball_t* ball, Paddle_t* paddle, bool received
         int8_t dy, y;
         decode_ball(data, &dy, &y);
 
-        // Spawn the ball two columns away from the receiver's paddle
-        if (received_from_host) {
-            ball->x  = paddle->x - 1;  // toward host
-            ball->dx = 1;              // moving toward host
-        } else {
-            ball->x  = paddle->x + 1;  // toward opponent
-            ball->dx = -1;             // moving toward opponent
-        }
-
-        ball->y  = y;   // vertical position from sender
-        ball->dy = dy;  // vertical direction from sender
+        // Spawn new ball on right edge moving left
+        ball->x  = 0;
+        ball->y  = (TINYGL_HEIGHT - 1) - y;
+        ball->dx = 1;
+        ball->dy = dy;  
 
         return 1;  // new ball received
     }

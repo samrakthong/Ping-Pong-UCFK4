@@ -74,7 +74,7 @@ ball.o: ball.c ball.h paddle.h ../../utils/tinygl.h
 collision.o: collision.c collision.h paddle.h ball.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-communication.o: communication.c communication.h paddle.h ball.h ../../drivers/avr/ir_uart.h
+communication.o: communication.c communication.h ball.h ../../drivers/avr/ir_uart.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 game.o: game.c paddle.h ball.h collision.h communication.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h \

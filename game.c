@@ -21,7 +21,7 @@ Date: 27/9/2025
 
 #define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)
 #define PACER_RATE 500
-#define GAME_RATE 6
+#define GAME_RATE 8
 
 typedef enum {
     STATE_INIT,

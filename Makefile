@@ -68,13 +68,13 @@ prescale.o: ../../drivers/avr/prescale.c ../../drivers/avr/prescale.h
 paddle.o: paddle.c paddle.h ../../drivers/navswitch.h ../../utils/tinygl.h  
 	$(CC) -c $(CFLAGS) $< -o $@
 
-ball.o: ball.c ball.h ../../utils/tinygl.h
+ball.o: ball.c ball.h paddle.h ../../utils/tinygl.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 collision.o: collision.c collision.h paddle.h ball.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-communication.o: communication.c communication.h ball.h ../../drivers/avr/ir_uart.h
+communication.o: communication.c communication.h paddle.h ball.h ../../drivers/avr/ir_uart.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 game.o: game.c paddle.h ball.h collision.h communication.h ../../drivers/avr/system.h ../../utils/pacer.h ../../utils/tinygl.h \

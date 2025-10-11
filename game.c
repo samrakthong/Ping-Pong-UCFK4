@@ -68,6 +68,7 @@ int main(void)
                 // Press navswitch to become host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
                     is_host = true;
+                    ir_uart_putc('H');  // tell the other board you're host
                     ball_init(&ball, &paddle);
                     ball_in_play = false;
                     ball_owned_by_me = true;  // host starts with ball
@@ -88,8 +89,6 @@ int main(void)
                 break;
 
             case STATE_SELECT_HOST:
-                paddle_move(&paddle);
-
                 // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
                     ball.dx = -1;
@@ -97,9 +96,6 @@ int main(void)
                     ball_in_play = true;
                     ball_owned_by_me = true;
                     state = STATE_PLAYING;
-
-                    communication_send_ball(&ball);  // send once when serve
-                    ball_owned_by_me = false;        // transfer control after serve
                 }
                 break;
 
@@ -108,7 +104,7 @@ int main(void)
 
                 // Wait for ball from host
                 if (!ball_owned_by_me && ir_uart_read_ready_p()) {
-                    uint8_t recv = communication_receive_ball(&ball, &paddle, is_host);
+                    uint8_t recv = communication_receive_ball(&ball);
                     if (recv == 1) {
                         ball_owned_by_me = true;   // now this board owns the ball
                         ball_in_play = true;
@@ -139,21 +135,24 @@ int main(void)
                             }
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle)) {
+                                ir_uart_putc(COMM_END_ROUND);
                                 ball_in_play = false;
                                 ball_owned_by_me = false;
                                 state = STATE_GAME_OVER;
                                 winner_led_on = false;
+                                break;
                             }
 
                             // Send ball to opponent if it reaches their edge
-                            if ((is_host && ball.x <= 0) || (!is_host && ball.x >= TINYGL_WIDTH - 1)) {
+                            if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {
                                 communication_send_ball(&ball);
                                 ball_owned_by_me = false; // transfer ownership
+                                ball_in_play = false;      // no ball locally now
                             }
                         }
                         else {
                             // Wait for ball from opponent
-                            uint8_t comm_result = communication_receive_ball(&ball, &paddle, is_host);
+                            uint8_t comm_result = communication_receive_ball(&ball);
                             if (comm_result == 1) {
                                 ball_owned_by_me = true;
                                 ball_in_play = true;
@@ -184,7 +183,6 @@ int main(void)
                     ball_init(&ball, &paddle);
                     ball_in_play = false;
                     ball_owned_by_me = false;
-                    is_host = false;
                     tick = 0;
                     winner_led_on = false;
                     pio_output_low(HOST_LED_PIO);

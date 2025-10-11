@@ -145,7 +145,7 @@ int main(void)
                             }
 
                             // Send ball to opponent if it reaches our edge
-                            if (ball.x < 0) {
+                            if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {
                                 communication_send_ball(&ball);
                                 ball_owned_by_me = false; // transfer ownership
                                 ball_in_play = true;      // no ball locally now

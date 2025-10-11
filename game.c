@@ -23,7 +23,7 @@ Date:
 
 #define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)
 #define PACER_RATE 500
-#define GAME_RATE 15
+#define GAME_RATE 7
 
 typedef enum {
     STATE_INIT,
@@ -74,7 +74,7 @@ int main(void)
                     ball.x = paddle.x - 1;
                     ball.y = paddle.y;
                     ball.dx = 0;
-                    ball.dy = 0;
+                    ball.dy = 0; // use ball_init()
 
                     pio_output_low(HOST_LED_PIO);
                     winner_led_on = false;
@@ -83,7 +83,7 @@ int main(void)
 
             case STATE_SELECT_HOST:
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
-                    ball.dx = -1;
+                    ball.dx = -1; // make a serve function
                     ball.dy = 0;
                     ball_in_play = true;
                     state = STATE_PLAYING;
@@ -124,6 +124,7 @@ int main(void)
                     uint8_t comm_result = communication_receive_ball(&ball, &paddle, is_host);
                     if (comm_result == 2 || comm_result == 3) {
                         // Opponent missed: this board wins
+                        // might not need the comm_result == 3 as we can get rid of this in the communication.c
                         ball_in_play = false;
                         state = STATE_GAME_OVER;
                         winner_led_on = true;   // this board won

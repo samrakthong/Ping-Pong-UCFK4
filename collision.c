@@ -51,7 +51,7 @@ uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle)
 uint8_t check_miss(Ball_t* ball, Paddle_t* paddle)
 {
     // If ball reaches the column of the paddle but not hitting it vertically
-    if (ball->x == (paddle->x)) {
+    if (ball->x == (paddle->x- 1)) {
         if (ball->y < (paddle->y - (PADDLE_SIZE / 2)) || 
             ball->y > (paddle->y + (PADDLE_SIZE / 2))) {
             return 1; // Missed

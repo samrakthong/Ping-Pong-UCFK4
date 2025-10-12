@@ -138,11 +138,11 @@ int main(void)
                                 break;
                             }
 
-                            // Bounce off walls
-                            check_side_wall_bounce(&ball);
-
                             // Move the ball
                             ball_move(&ball);
+
+                            // Bounce off walls
+                            check_side_wall_bounce(&ball);
 
                             // Send ball to opponent if it reaches our edge
                             if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {

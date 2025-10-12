@@ -68,7 +68,7 @@ int main(void)
                 // Press navswitch to become host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
                     is_host = true;
-                    ir_uart_putc('H');  // tell the other board you're host
+                    ir_uart_putc('H');  // ***** tell the other board you're host with a function in communication
                     ball_init(&ball, &paddle);
                     ball_in_play = false;
                     ball_owned_by_me = true;  // host starts with ball
@@ -91,7 +91,7 @@ int main(void)
             case STATE_SELECT_HOST:
                 // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
-                    ball.dx = -1;
+                    ball.dx = -1; // ***** function here for server ball
                     ball.dy = 0;
                     ball_in_play = true;
                     ball_owned_by_me = true;

@@ -126,13 +126,13 @@ int main(void)
                             // Move the ball
                             ball_move(&ball);
 
-                            // Bounce off walls
-                            check_side_wall_bounce(&ball);
-
                             // Check if it hits this board's paddle
                             if (check_paddle_hit(&ball, &paddle)) {
                                 // Ball already bounced inside check_paddle_hit()
                             }
+
+                            // Bounce off walls
+                            check_side_wall_bounce(&ball);
 
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle)) {

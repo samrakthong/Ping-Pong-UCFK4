@@ -20,8 +20,8 @@ Date: 27/9/2025
 #include <stdint.h>
 
 #define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)
-#define PACER_RATE 500
-#define GAME_RATE 10
+#define PACER_RATE 800
+#define GAME_RATE 8
 
 typedef enum {
     STATE_INIT,

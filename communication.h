@@ -20,8 +20,7 @@ Data transmission, encoding and decoding
 #include "ball.h"
 #include "ir_uart.h"
 
-#define COMM_END_ROUND 127 // special code: round lost/won
-#define COMM_END_GAME 126  // special code: whole game ended
+#define COMM_END_GAME 127  // special code: whole game ended
 
 // Initialise IR communication
 void communication_init(void); 

@@ -46,14 +46,11 @@ uint8_t communication_receive_ball(Ball_t* ball)
 
     char data = ir_uart_getc();
 
-    if (data == COMM_END_ROUND) {
-        return 2;  // opponent missed
-    } else if (data == COMM_END_GAME) {
+    if (data == COMM_END_GAME) {
         return 3;  // optional: end game
     } else {
         int8_t dy, y;
         decode_ball(data, &dy, &y);
-
 
         // Spawn new ball on right edge moving left
         ball->x  = 0;

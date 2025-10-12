@@ -37,7 +37,4 @@ void ball_move(Ball_t* ball);
 // Draw the ball on the display
 void ball_draw(Ball_t* ball);
 
-// Reset ball after a miss (useful if you want to reset ball to paddle)
-void ball_reset_after_miss(Ball_t* ball, Paddle_t* paddle, bool missed_by_host);
-
 #endif

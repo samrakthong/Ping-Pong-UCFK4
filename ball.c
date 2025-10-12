@@ -13,7 +13,7 @@ Date:
 // Initialise ball in middle of the board or near paddle
 void ball_init(Ball_t* ball, Paddle_t* paddle)
 {
-    ball->x = paddle->x - 1;  // start just left of the paddle
+    ball->x = paddle->x - 2;  // start just left of the paddle
     ball->y = paddle->y;      // aligned with paddle
     ball->dx = 0;             // stationary initially
     ball->dy = 0;

@@ -123,9 +123,6 @@ int main(void)
                     if (ball_in_play) {
 
                         if (ball_owned_by_me) {
-                            // Move the ball
-                            ball_move(&ball);
-
                             // Check if it hits this board's paddle
                             if (check_paddle_hit(&ball, &paddle)) {
                                 // Ball already bounced inside check_paddle_hit()
@@ -143,6 +140,9 @@ int main(void)
 
                             // Bounce off walls
                             check_side_wall_bounce(&ball);
+
+                            // Move the ball
+                            ball_move(&ball);
 
                             // Send ball to opponent if it reaches our edge
                             if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {
@@ -198,6 +198,7 @@ int main(void)
         paddle_draw(&paddle);
         if (ball_in_play && ball_owned_by_me) {
             ball_draw(&ball);
+
         }
 
         tinygl_update();

@@ -196,7 +196,7 @@ int main(void)
 
         // Draw game objects
         paddle_draw(&paddle);
-        if (ball_in_play & ball_owned_by_me) {
+        if (ball_in_play && ball_owned_by_me) {
             ball_draw(&ball);
         }
 

@@ -131,9 +131,6 @@ int main(void)
                                 // Ball already bounced inside check_paddle_hit()
                             }
 
-                            // Bounce off walls
-                            check_side_wall_bounce(&ball);
-
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle)) {
                                 ir_uart_putc(COMM_END_GAME);
@@ -143,6 +140,9 @@ int main(void)
                                 winner_led_on = false;
                                 break;
                             }
+
+                            // Bounce off walls
+                            check_side_wall_bounce(&ball);
 
                             // Send ball to opponent if it reaches our edge
                             if (ball.x < 0 || ball.x >= TINYGL_WIDTH) {

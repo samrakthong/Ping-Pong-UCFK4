@@ -129,7 +129,7 @@ int main(void)
                             }
 
                             // Check if missed paddle
-                            else if (check_miss(&ball, &paddle)) {
+                            else if (check_miss(&ball, &paddle) || ball.x >= TINYGL_WIDTH) {
                                 ir_uart_putc(COMM_END_GAME);
                                 ball_in_play = false;
                                 ball_owned_by_me = false;
@@ -149,7 +149,7 @@ int main(void)
                                 communication_send_ball(&ball);
                                 ball_owned_by_me = false; // transfer ownership
                                 ball_in_play = true;      // no ball locally now
-                            }
+                            }    
                         }
                         else {
                             // Wait for ball from opponent

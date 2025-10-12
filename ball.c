@@ -32,19 +32,3 @@ void ball_draw(Ball_t* ball)
     tinygl_point_t point = {ball->x, ball->y};
     tinygl_draw_point(point, 1);
 }
-
-// Reset ball after a miss
-void ball_reset_after_miss(Ball_t* ball, Paddle_t* paddle, bool missed_by_host)
-{
-    if (missed_by_host) {
-        // Ball returns to host paddle
-        ball->x = paddle->x - 1;
-        ball->y = paddle->y;
-    } else {
-        // Ball returns to opponent's paddle side
-        ball->x = paddle->x + 1;
-        ball->y = paddle->y;
-    }
-    ball->dx = 0;
-    ball->dy = 0;
-}

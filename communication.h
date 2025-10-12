@@ -31,8 +31,7 @@ void communication_send_ball(Ball_t* ball);
 /* Decodes the char into the ball's dy and y values
    Returns:
      1 if new ball data was received and applied
-     2 if end-of-round signal received
-     3 if end-of-game signal received
+     2 if end-of-game signal received
      0 otherwise */
 uint8_t communication_receive_ball(Ball_t* ball);
 

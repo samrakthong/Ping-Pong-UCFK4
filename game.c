@@ -136,7 +136,7 @@ int main(void)
 
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle)) {
-                                ir_uart_putc(COMM_END_ROUND);
+                                ir_uart_putc(COMM_END_GAME);
                                 ball_in_play = false;
                                 ball_owned_by_me = false;
                                 state = STATE_GAME_OVER;
@@ -157,7 +157,7 @@ int main(void)
                             if (comm_result == 1) {
                                 ball_owned_by_me = true;
                                 ball_in_play = true;
-                            } else if (comm_result == 2 || comm_result == 3) {
+                            } else if (comm_result == 2) {
                                 // Opponent missed: we win
                                 ball_in_play = false;
                                 state = STATE_GAME_OVER;

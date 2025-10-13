@@ -33,6 +33,7 @@ typedef enum {
 
 int main(void)
 {
+    // make function "game_system_init();"
     system_init();
     navswitch_init();
     tinygl_init(PACER_RATE);
@@ -42,8 +43,10 @@ int main(void)
 
     // Configure host LED (blue) as output and ensure OFF initially
     pio_config_set(HOST_LED_PIO, PIO_OUTPUT_LOW);
-    pio_output_low(HOST_LED_PIO);
+    // pio_output_low(HOST_LED_PIO);
 
+
+    // make function "game_objects_init(&paddle, &ball);"
     Paddle_t paddle;
     paddle_init(&paddle);
 
@@ -67,6 +70,7 @@ int main(void)
             case STATE_INIT:
                 // Press navswitch to become host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
+                    // make a function that does all this. Also make a function in communication.c that tells the other board its not the host
                     is_host = true;
                     ir_uart_putc('H');  // ***** tell the other board you're host with a function in communication
                     ball_init(&ball, &paddle);
@@ -79,6 +83,7 @@ int main(void)
 
                 // Detect host signal from opponent
                 if (!is_host && ir_uart_read_ready_p()) {
+                    // make a function that does this, also make another function in communication.c that reads this host message and double checks the signal is 'H'
                     char signal = ir_uart_getc();
                     if (signal == 'H') {
                         is_host = false;
@@ -91,6 +96,7 @@ int main(void)
             case STATE_SELECT_HOST:
                 // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
+                    // make a function that does this, also make a function in ball.c that starts the serve (e.g. ball.dx = -1, and ball.dy = 0)
                     ball.dx = -1; // ***** function here for server ball
                     ball.dy = 0;
                     ball_in_play = true;
@@ -104,6 +110,7 @@ int main(void)
 
                 // Wait for ball from host
                 if (!ball_owned_by_me && ir_uart_read_ready_p()) {
+                    // make a function that does this
                     uint8_t recv = communication_receive_ball(&ball);
                     if (recv == 1) {
                         ball_owned_by_me = true;   // now this board owns the ball
@@ -130,6 +137,7 @@ int main(void)
 
                             // Check if missed paddle
                             else if (check_miss(&ball, &paddle) || ball.x >= TINYGL_WIDTH) {
+                                // make a function that does this, and another function in communication.c that sends a lost signal
                                 ir_uart_putc(COMM_END_GAME);
                                 ball_in_play = false;
                                 ball_owned_by_me = false;
@@ -144,7 +152,8 @@ int main(void)
                             // Bounce off walls
                             check_side_wall_bounce(&ball);
 
-                            // Send ball to opponent if it reaches the top of the screen (e.g. about to enter the opponents screen)
+                            // Send ball to opponent if it reaches the top of the screen (e.g. about to enter the opponents screen
+                            // make a function called something like "ball_to_other_screen"
                             if (ball.x < 0) {
                                 communication_send_ball(&ball);
                                 ball_owned_by_me = false; // transfer ownership
@@ -152,6 +161,9 @@ int main(void)
                             }    
                         }
                         else {
+
+                            // make a function that does all this
+
                             // Wait for ball from opponent
                             uint8_t comm_result = communication_receive_ball(&ball);
                             if (comm_result == 1) {
@@ -171,6 +183,8 @@ int main(void)
             case STATE_GAME_OVER:
                 tinygl_clear();
 
+                // make a module for this maybe? or should it just be a function?
+
                 // Show winner LED
                 if (winner_led_on) {
                     pio_output_high(HOST_LED_PIO);
@@ -180,6 +194,8 @@ int main(void)
 
                 // Reset game on push
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
+                    // make a function that does this
+
                     paddle_init(&paddle);
                     ball_init(&ball, &paddle);
                     ball_in_play = false;
@@ -194,13 +210,12 @@ int main(void)
                 break;
         }
 
+        //make a function that does all this
         // Draw game objects
         paddle_draw(&paddle);
         if (ball_in_play && ball_owned_by_me) {
             ball_draw(&ball);
-
         }
-
         tinygl_update();
     }
 }

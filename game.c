@@ -5,16 +5,17 @@ Usernames: lst143, tra86
 Date: 27/9/2025
 */
 
-#include "timer.h"
 #include "system.h"
-#include "pio.h"
-#include "pacer.h"
-#include "tinygl.h"
 #include "navswitch.h"
-#include "paddle.h"
+#include "tinygl.h"
+#include "pacer.h"
+#include "timer.h"
+#include "pio.h"
+
 #include "ball.h"
-#include "collision.h"
+#include "paddle.h"
 #include "communication.h"
+#include "collision.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -83,15 +84,60 @@ static void game_handle_serve(Ball_t* ball, bool* ball_in_play,
 }
 
 /* Handle waiting to receive the served ball from the host */
-static void game_handle_wait_serve(Ball_t* ball,bool* ball_owned_by_me,bool* ball_in_play, 
-                                    GameState_t* state)
+static void game_handle_wait_serve(Ball_t* ball,bool* ball_owned_by_me,bool* ball_in_play, GameState_t* state)
 {
     uint8_t recv = communication_receive_ball(ball);
-
     if (recv == 1) {                 // Valid ball received
         *ball_owned_by_me = true;
         *ball_in_play = true;
         *state = STATE_PLAYING;
+    }
+}
+
+
+/* Handle all ball updates when this board owns the ball */
+static void game_handle_local_ball(Ball_t* ball, Paddle_t* paddle, bool* ball_in_play, bool* ball_owned_by_me,
+                                   bool* winner_led_on, GameState_t* state)
+{
+    // 1. Check paddle collision
+    if (check_paddle_hit(ball, paddle)) {
+        // already bounced inside check_paddle_hit()
+    }
+    // 2. Missed paddle or out of bounds
+    else if (check_miss(ball, paddle) || ball->x >= TINYGL_WIDTH) {
+        communication_send_loss();
+        *ball_in_play = false;
+        *ball_owned_by_me = false;
+        *state = STATE_GAME_OVER;
+        *winner_led_on = false;
+        return;
+    }
+
+    // 3. Move and bounce
+    ball_move(ball);
+    check_side_wall_bounce(ball);
+
+    // 4. Transfer to opponent
+    if (ball->x < 0) {
+        communication_send_ball(ball);
+        *ball_owned_by_me = false;
+        *ball_in_play = true;
+    }
+}
+
+/* Handle waiting for a ball or win signal from the opponent */
+static void game_handle_remote_ball(Ball_t* ball, bool* ball_owned_by_me, bool* ball_in_play, 
+                                    bool* winner_led_on, GameState_t* state)
+{
+    uint8_t comm_result = communication_receive_ball(ball);
+
+    if (comm_result == 1) {              // received ball
+        *ball_owned_by_me = true;
+        *ball_in_play = true;
+    } else if (comm_result == 2) {       // opponent missed
+        *ball_in_play = false;
+        *state = STATE_GAME_OVER;
+        *winner_led_on = true;
     }
 }
 
@@ -155,51 +201,11 @@ int main(void)
                     if (ball_in_play) {
 
                         if (ball_owned_by_me) {
-                            // Check if it hits this board's paddle
-                            if (check_paddle_hit(&ball, &paddle)) {
-                                // Ball already bounced inside check_paddle_hit()
-                            }
-
-                            // Check if missed paddle
-                            else if (check_miss(&ball, &paddle) || ball.x >= TINYGL_WIDTH) {
-                                // make a function that does this, and another function in communication.c that sends a lost signal
-                                ir_uart_putc(COMM_END_GAME);
-                                ball_in_play = false;
-                                ball_owned_by_me = false;
-                                state = STATE_GAME_OVER;
-                                winner_led_on = false;
-                                break;
-                            }
-
-                            // Move the ball
-                            ball_move(&ball);
-
-                            // Bounce off walls
-                            check_side_wall_bounce(&ball);
-
-                            // Send ball to opponent if it reaches the top of the screen (e.g. about to enter the opponents screen
-                            // make a function called something like "ball_to_other_screen"
-                            if (ball.x < 0) {
-                                communication_send_ball(&ball);
-                                ball_owned_by_me = false; // transfer ownership
-                                ball_in_play = true;      // no ball locally now
-                            }    
-                        }
-                        else {
-
-                            // make a function that does all this
-
-                            // Wait for ball from opponent
-                            uint8_t comm_result = communication_receive_ball(&ball);
-                            if (comm_result == 1) {
-                                ball_owned_by_me = true;
-                                ball_in_play = true;
-                            } else if (comm_result == 2) {
-                                // Opponent missed: we win
-                                ball_in_play = false;
-                                state = STATE_GAME_OVER;
-                                winner_led_on = true;
-                            }
+                            game_handle_local_ball(&ball, &paddle,&ball_in_play, &ball_owned_by_me, 
+                                                    &winner_led_on, &state);   
+                        } else {
+                            game_handle_remote_ball(&ball, &ball_owned_by_me, &ball_in_play, 
+                                                    &winner_led_on, &state);
                         }
                     }
                 }

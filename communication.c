@@ -64,8 +64,7 @@ uint8_t communication_receive_ball(Ball_t* ball)
 
 void communication_send_loss(void)
 {
-    char winner = WINNER_SIGNAL;
-    ir_uart_putc(winner);
+    ir_uart_putc(COMM_END_GAME);
 }
 
 /** Send 'H' signal to announce that this board is the host */

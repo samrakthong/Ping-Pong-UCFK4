@@ -22,7 +22,6 @@ Data transmission, encoding and decoding
 
 #define COMM_END_GAME 127  // special code: whole game ended
 #define HOST_SIGNAL 'H'
-#define WINNER_SIGNAL 'W'
 
 // Initialise IR communication
 void communication_init(void); 

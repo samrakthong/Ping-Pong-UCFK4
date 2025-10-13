@@ -31,7 +31,8 @@ typedef enum {
     STATE_GAME_OVER
 } GameState_t;
 
-void game_system_init()
+/* Initialise all hardware, libraries, and communication systems */
+static void game_system_init(void)
 {
     system_init();
     navswitch_init();
@@ -41,17 +42,24 @@ void game_system_init()
     timer_init();
 }
 
+/* Initialise game objects (paddle and ball) */
+static void game_objects_init(Paddle_t* paddle, Ball_t* ball)
+{
+    paddle_init(paddle);
+    ball_init(ball, paddle);
+}
+
 int main(void)
 {
+    game_system_init();
+
+    Paddle_t paddle;
+    Ball_t ball;
+
+    game_objects_init(&paddle, &ball);
+
     // Configure host LED (blue) as output and ensure OFF initially
     pio_config_set(HOST_LED_PIO, PIO_OUTPUT_LOW);
-
-    // make function "game_objects_init(&paddle, &ball);"
-    Paddle_t paddle;
-    paddle_init(&paddle);
-
-    Ball_t ball;
-    ball_init(&ball, &paddle);
 
     GameState_t state = STATE_INIT;
     bool is_host = false;

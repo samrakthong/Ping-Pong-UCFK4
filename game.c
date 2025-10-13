@@ -141,6 +141,32 @@ static void game_handle_remote_ball(Ball_t* ball, bool* ball_owned_by_me, bool* 
     }
 }
 
+/* Display the winner LED based on who won */
+static void display_winner_led(bool winner_on)
+{
+    if (winner_on)
+        pio_output_high(HOST_LED_PIO);
+    else
+        pio_output_low(HOST_LED_PIO);
+}
+
+/* Reset the game state, paddle, and ball after game over */
+static void game_reset(Paddle_t* paddle, Ball_t* ball,
+                       bool* ball_in_play, bool* ball_owned_by_me,
+                       uint16_t* tick, bool* winner_led_on,
+                       bool* is_host, GameState_t* state)
+{
+    paddle_init(paddle);
+    ball_init(ball, paddle);
+    *ball_in_play = false;
+    *ball_owned_by_me = false;
+    *tick = 0;
+    *winner_led_on = false;
+    *is_host = false;
+    pio_output_low(HOST_LED_PIO);
+    *state = STATE_INIT;
+}
+
 
 int main(void)
 {
@@ -214,29 +240,11 @@ int main(void)
             case STATE_GAME_OVER:
                 tinygl_clear();
 
-                // make a module for this maybe? or should it just be a function?
+                display_winner_led(winner_led_on);
 
-                // Show winner LED
-                if (winner_led_on) {
-                    pio_output_high(HOST_LED_PIO);
-                } else {
-                    pio_output_low(HOST_LED_PIO);
-                }
-
-                // Reset game on push
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
-                    // make a function that does this
-
-                    paddle_init(&paddle);
-                    ball_init(&ball, &paddle);
-                    ball_in_play = false;
-                    ball_owned_by_me = false;
-                    tick = 0;
-                    winner_led_on = false;
-                    is_host = false;
-                    pio_output_low(HOST_LED_PIO);
-
-                    state = STATE_INIT;
+                    game_reset(&paddle, &ball, &ball_in_play, &ball_owned_by_me, &tick, &winner_led_on, 
+                                &is_host, &state);
                 }
                 break;
         }

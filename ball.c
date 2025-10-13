@@ -32,3 +32,9 @@ void ball_draw(Ball_t* ball)
     tinygl_point_t point = {ball->x, ball->y};
     tinygl_draw_point(point, 1);
 }
+
+void ball_start_serve(Ball_t* ball)
+{
+    ball->dx = -1;  // Send towards opponent 
+    ball->dy = 0;   // Straight line serve
+}

@@ -73,6 +73,15 @@ static void game_detect_opponent_host(bool* is_host, bool* ball_owned_by_me, Gam
     }
 }
 
+static void game_handle_serve(Ball_t* ball, bool* ball_in_play,
+                              bool* ball_owned_by_me, GameState_t* state)
+{
+    ball_start_serve(ball);
+    *ball_in_play = true;
+    *ball_owned_by_me = true;
+    *state = STATE_PLAYING;
+}
+
 int main(void)
 {
     game_system_init();
@@ -111,12 +120,7 @@ int main(void)
             case STATE_SELECT_HOST:
                 // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
-                    // make a function that does this, also make a function in ball.c that starts the serve (e.g. ball.dx = -1, and ball.dy = 0)
-                    ball.dx = -1; // ***** function here for server ball
-                    ball.dy = 0;
-                    ball_in_play = true;
-                    ball_owned_by_me = true;
-                    state = STATE_PLAYING;
+                    game_handle_serve(&ball, &ball_in_play, &ball_owned_by_me, &state);
                 }
                 break;
 

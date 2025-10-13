@@ -37,4 +37,6 @@ void ball_move(Ball_t* ball);
 // Draw the ball on the display
 void ball_draw(Ball_t* ball);
 
+void ball_start_serve(Ball_t* ball);
+
 #endif

@@ -8,7 +8,6 @@ Date:
 */
 
 #include "ball.h"
-#include "tinygl.h"
 
 // Initialise ball in middle of the board or near paddle
 void ball_init(Ball_t* ball, Paddle_t* paddle)

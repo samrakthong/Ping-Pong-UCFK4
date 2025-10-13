@@ -31,20 +31,20 @@ typedef enum {
     STATE_GAME_OVER
 } GameState_t;
 
-int main(void)
+void game_system_init()
 {
-    // make function "game_system_init();"
     system_init();
     navswitch_init();
     tinygl_init(PACER_RATE);
     pacer_init(PACER_RATE);
     communication_init();
     timer_init();
+}
 
+int main(void)
+{
     // Configure host LED (blue) as output and ensure OFF initially
     pio_config_set(HOST_LED_PIO, PIO_OUTPUT_LOW);
-    // pio_output_low(HOST_LED_PIO);
-
 
     // make function "game_objects_init(&paddle, &ball);"
     Paddle_t paddle;

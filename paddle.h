@@ -30,6 +30,6 @@ typedef struct {
 // Functions
 void paddle_init(Paddle_t* paddle);
 void paddle_move(Paddle_t* paddle);
-void paddle_draw(Paddle_t* paddle);
+void paddle_draw(const Paddle_t* paddle);
 
 #endif

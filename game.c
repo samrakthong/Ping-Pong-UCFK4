@@ -167,6 +167,15 @@ static void game_reset(Paddle_t* paddle, Ball_t* ball,
     *state = STATE_INIT;
 }
 
+static void game_draw(const Paddle_t* paddle, const Ball_t* ball, bool ball_in_play, bool ball_owned_by_me)
+{
+    paddle_draw(paddle);
+
+    if (ball_in_play && ball_owned_by_me)
+        ball_draw(ball);
+
+    tinygl_update();
+}
 
 int main(void)
 {
@@ -248,13 +257,7 @@ int main(void)
                 }
                 break;
         }
-
-        //make a function that does all this
-        // Draw game objects
-        paddle_draw(&paddle);
-        if (ball_in_play && ball_owned_by_me) {
-            ball_draw(&ball);
-        }
-        tinygl_update();
+        
+        game_draw(&paddle, &ball, ball_in_play, ball_owned_by_me);
     }
 }

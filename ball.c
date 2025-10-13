@@ -26,7 +26,7 @@ void ball_move(Ball_t* ball)
 }
 
 // Draw the ball on the display
-void ball_draw(Ball_t* ball)
+void ball_draw(const Ball_t* ball)
 {
     tinygl_point_t point = {ball->x, ball->y};
     tinygl_draw_point(point, 1);

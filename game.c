@@ -82,6 +82,20 @@ static void game_handle_serve(Ball_t* ball, bool* ball_in_play,
     *state = STATE_PLAYING;
 }
 
+/* Handle waiting to receive the served ball from the host */
+static void game_handle_wait_serve(Ball_t* ball,bool* ball_owned_by_me,bool* ball_in_play, 
+                                    GameState_t* state)
+{
+    uint8_t recv = communication_receive_ball(ball);
+
+    if (recv == 1) {                 // Valid ball received
+        *ball_owned_by_me = true;
+        *ball_in_play = true;
+        *state = STATE_PLAYING;
+    }
+}
+
+
 int main(void)
 {
     game_system_init();
@@ -126,16 +140,8 @@ int main(void)
 
             case STATE_WAIT_SERVE:
                 paddle_move(&paddle);
-
-                // Wait for ball from host
-                if (!ball_owned_by_me && ir_uart_read_ready_p()) {
-                    // make a function that does this
-                    uint8_t recv = communication_receive_ball(&ball);
-                    if (recv == 1) {
-                        ball_owned_by_me = true;   // now this board owns the ball
-                        ball_in_play = true;
-                        state = STATE_PLAYING;
-                    }
+                if (!ball_owned_by_me) {
+                    game_handle_wait_serve(&ball, &ball_owned_by_me, &ball_in_play, &state);
                 }
                 break;
 

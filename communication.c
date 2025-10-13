@@ -64,6 +64,22 @@ uint8_t communication_receive_ball(Ball_t* ball)
 
 void communication_send_loss(void)
 {
-    char winner = 'W';
+    char winner = WINNER_SIGNAL;
     ir_uart_putc(winner);
+}
+
+/** Send 'H' signal to announce that this board is the host */
+void communication_send_host_signal(void)
+{
+    ir_uart_putc(HOST_SIGNAL);
+}
+
+/** Check for an incoming host signal ('H') from opponent */
+bool communication_receive_host_signal(void)
+{
+    if (ir_uart_read_ready_p()) {
+        char signal = ir_uart_getc();
+        return (signal == HOST_SIGNAL);
+    }
+    return false;
 }

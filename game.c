@@ -49,6 +49,30 @@ static void game_objects_init(Paddle_t* paddle, Ball_t* ball)
     ball_init(ball, paddle);
 }
 
+/* Handle becoming the host when navswitch is pressed */
+static void game_become_host(Paddle_t* paddle, Ball_t* ball, bool* is_host, bool* ball_in_play, 
+                                bool* ball_owned_by_me, bool* winner_led_on, GameState_t* state) 
+{
+    *is_host = true;
+    communication_send_host_signal();   // function in communication.c
+    ball_init(ball, paddle);
+    *ball_in_play = false;
+    *ball_owned_by_me = true;           // host starts with the ball
+    *winner_led_on = false;
+    *state = STATE_SELECT_HOST;
+    pio_output_low(HOST_LED_PIO);       // turn off LED
+}
+
+/* Detect if the other board has sent a host signal */
+static void game_detect_opponent_host(bool* is_host, bool* ball_owned_by_me, GameState_t* state)
+{
+    if (!(*is_host) && communication_receive_host_signal()) {
+        *is_host = false;
+        *ball_owned_by_me = false;
+        *state = STATE_WAIT_SERVE;
+    }
+}
+
 int main(void)
 {
     game_system_init();
@@ -76,29 +100,12 @@ int main(void)
         switch (state) {
 
             case STATE_INIT:
-                // Press navswitch to become host
                 if (navswitch_push_event_p(NAVSWITCH_PUSH)) {
-                    // make a function that does all this. Also make a function in communication.c that tells the other board its not the host
-                    is_host = true;
-                    ir_uart_putc('H');  // ***** tell the other board you're host with a function in communication
-                    ball_init(&ball, &paddle);
-                    ball_in_play = false;
-                    ball_owned_by_me = true;  // host starts with ball
-                    winner_led_on = false;
-                    state = STATE_SELECT_HOST;
-                    pio_output_low(HOST_LED_PIO);
+                    game_become_host(&paddle, &ball, &is_host, &ball_in_play, 
+                                    &ball_owned_by_me, &winner_led_on, &state);
                 }
 
-                // Detect host signal from opponent
-                if (!is_host && ir_uart_read_ready_p()) {
-                    // make a function that does this, also make another function in communication.c that reads this host message and double checks the signal is 'H'
-                    char signal = ir_uart_getc();
-                    if (signal == 'H') {
-                        is_host = false;
-                        ball_owned_by_me = false;
-                        state = STATE_WAIT_SERVE;
-                    }
-                }
+                game_detect_opponent_host(&is_host, &ball_owned_by_me, &state);
                 break;
 
             case STATE_SELECT_HOST:

@@ -1,12 +1,9 @@
-/*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames:
-lst143, tra86
-Date:
-4/10/2025
-*/
-
+/**
+ * @file collision.c
+ * @date 14 October 2025
+ * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @brief Implements ball–paddle and ball–wall collision logic for Pong game.
+ */
 #include "collision.h"
 #include "tinygl.h"
 
@@ -20,8 +17,9 @@ void check_side_wall_bounce(Ball_t* ball)
 
 uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle)
 {
-    // Ball reaches paddle's column (just before paddle)
+    // Ball reaches column directly before paddle
     if (ball->x == (paddle->x - 1)) {
+        // Top wall corner bounce
         if ((ball->y == 0 && paddle->y <= 1) || (ball->y == (TINYGL_HEIGHT - 1) && paddle->y >= (TINYGL_HEIGHT - 2))) {
             ball->dx = -ball->dx;
         }

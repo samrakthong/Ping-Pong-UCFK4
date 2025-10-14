@@ -1,14 +1,12 @@
-/*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames:
-lst143, tra86
-Date:
-4/10/2025
-
-Brief: 
-Collision handling for ball, paddle, and walls 
-*/
+/**
+ * @file collision.h
+ * @date 14 October 2025
+ * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @brief Collision detection and response for Pong game.
+ *
+ * Provides functions to handle ball collisions with paddles and walls,
+ * including bounce logic and miss detection.
+ */
 
 #ifndef COLLISION_H
 #define COLLISION_H
@@ -17,13 +15,31 @@ Collision handling for ball, paddle, and walls
 #include "paddle.h"
 #include "ball.h"
 
-// Bounce off top/bottom walls
+// Functions
+
+/**
+ * @brief Reverses the ball’s vertical velocity when hitting the top or bottom wall.
+ * @param ball Pointer to the ball structure.
+ */
 void check_side_wall_bounce(Ball_t* ball);
 
-// Detect collision with paddle and bounce if hit
+/**
+ * @brief Detects collision between the ball and paddle, updating direction.
+ *
+ * Handles centre, upper, and lower paddle hits differently to vary bounce angles.
+ *
+ * @param ball Pointer to the ball structure.
+ * @param paddle Pointer to the paddle structure.
+ * @return 1 if a paddle hit occurred, 0 otherwise.
+ */
 uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle);
 
-// Detect if the ball missed the paddle
+/**
+ * @brief Detects if the ball has passed the paddle without collision.
+ * @param ball Pointer to the ball structure.
+ * @param paddle Pointer to the paddle structure.
+ * @return 1 if missed, 0 if not missed.
+ */
 uint8_t check_miss(Ball_t* ball, Paddle_t* paddle);
 
-#endif
+#endif // COLLISION_H

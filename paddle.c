@@ -1,11 +1,9 @@
-/*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames:
-lst143, tra86
-Date:
-3/10/2025
-*/
+/**
+ * @file paddle.h
+ * @date 14 October 2025
+ * @authors Luke Stoltenberg (lst143) Sam Rakthong (tra86)
+ * @brief Implements paddle control and rendering for the Pong game.
+ */
 
 #include "paddle.h"
 

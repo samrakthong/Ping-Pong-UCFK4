@@ -1,14 +1,11 @@
-/*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames:
-lst143, tra86
-Date:
-3/10/2025
-
-Brief: 
-Contains functions related to initialising the paddle and its movement with the navigation switch
-*/
+/**
+ * @file paddle.h
+ * @date 14 October 2025
+ * @authors Luke Stoltenberg (lst143) Sam Rakthong (tra86)
+ * @brief Paddle module for Pong game.
+ *
+ * Provides functions to initialise, move, and draw the player paddle.
+ */
 
 #ifndef PADDLE_H
 #define PADDLE_H
@@ -17,19 +14,38 @@ Contains functions related to initialising the paddle and its movement with the 
 #include "navswitch.h"
 #include "tinygl.h"
 
-// Paddle configuration
-#define PADDLE_SIZE 3          // Paddle length
-#define PADDLE_START_X 4       // Starting column for the centre of the paddle
-#define PADDLE_START_Y 3       // Starting row for the centre of the paddle (row index)
+// Constants
 
+#define PADDLE_SIZE 3          // Paddle length in pixels.
+#define PADDLE_START_X 4       // Starting x position (column) for paddle centre.
+#define PADDLE_START_Y 3       // Starting y position (row) for paddle centre.
+
+/**
+ * @brief Structure representing a player paddle.
+ */
 typedef struct {
-    uint8_t x;      // column position
-    uint8_t y;      // row position
+    uint8_t x;      // Column position of paddle centre.
+    uint8_t y;      // Row position of paddle centre.
 } Paddle_t;
 
 // Functions
+
+/**
+ * @brief Initialises the paddle position to its default starting coordinates.
+ * @param paddle Pointer to the paddle structure.
+ */
 void paddle_init(Paddle_t* paddle);
+
+/**
+ * @brief Updates the paddle position based on navswitch input (NORTH/SOUTH).
+ * @param paddle Pointer to the paddle structure.
+ */
 void paddle_move(Paddle_t* paddle);
+
+/**
+ * @brief Draws the paddle on the TinyGL display.
+ * @param paddle Pointer to the paddle structure.
+ */
 void paddle_draw(const Paddle_t* paddle);
 
-#endif
+#endif // PADDLE_H

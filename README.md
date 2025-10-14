@@ -62,7 +62,7 @@ All game logic, testing, debugging, and final implementation were completed by *
 ## 🧩 Repository Contents
 
 Makefile
-game.c / game.h
+game.c
 ball.c / ball.h
 paddle.c / paddle.h
 collision.c / collision.h

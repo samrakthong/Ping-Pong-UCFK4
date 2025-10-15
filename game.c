@@ -1,8 +1,16 @@
 /*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames: lst143, tra86
-Date: 27/9/2025
+* @file game.c
+* @brief Main control logic for the Pong Game
+* 
+* This module handles the main game loop, player inputs, display updates, 
+* and board-to-board communication for a two-player Pong game using 
+* the UCFK4 development board. 
+* 
+* @authors 
+* Luke Stoltenberg (lst143)
+* Sam Rakthong (tra86)
+* 
+* @date 27/09/2025
 */
 
 #include "system.h"
@@ -20,19 +28,26 @@ Date: 27/9/2025
 #include <stdbool.h>
 #include <stdint.h>
 
-#define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)
-#define PACER_RATE 600
-#define GAME_RATE 6
+/* Constants */
+#define HOST_LED_PIO PIO_DEFINE(PORT_C, 2)  /** BLue LED indicator pin */
+#define PACER_RATE 600                      /** System pacer rate (Hz) */
+#define GAME_RATE 6                         /** Game update rate (Hz) */
 
+/** 
+ * @enum Gamestate_t 
+ * @brief Represents the different states of the Pong game.
+ */
 typedef enum {
-    STATE_INIT,
-    STATE_SELECT_HOST,
-    STATE_WAIT_SERVE,
-    STATE_PLAYING,
-    STATE_GAME_OVER
+    STATE_INIT,             /** Waiting for host selection */
+    STATE_SELECT_HOST,      /** Host selected, waiting to serve */
+    STATE_WAIT_SERVE,       /** Client waiting to receive serve */
+    STATE_PLAYING,          /** Active gamplay */
+    STATE_GAME_OVER         /** Game ended (win or loss) */
 } GameState_t;
 
-/* Initialise all hardware, libraries, and communication systems */
+/**
+ * @brief Initialise hardware, libraries, and communication systems. 
+ */
 static void game_system_init(void)
 {
     system_init();
@@ -43,28 +58,49 @@ static void game_system_init(void)
     timer_init();
 }
 
-/* Initialise game objects (paddle and ball) */
+/**
+ * @brief Initialise gam eobjects such as the paddle and ball. 
+ * 
+ * @param paddle Pointer to the paddle structure. 
+ * @param ball Pointer to the ball structure. 
+ */
 static void game_objects_init(Paddle_t* paddle, Ball_t* ball)
 {
     paddle_init(paddle);
     ball_init(ball, paddle);
 }
 
-/* Handle becoming the host when navswitch is pressed */
+/** 
+ * @brief Configure this board as the host and initialise host-specific state.
+ * 
+ * @param paddle Pointer to paddle structure.
+ * @param ball Pointer to ball structure.
+ * @param is_host Pointer to host flag.
+ * @param ball_in_play Pointer to ball-in-play flag. 
+ * @param ball_owned_by_me Pointer to ownership flag. 
+ * @param winner_led_on Pointer to winner LED flag. 
+ * @param state Pointer to current game state. 
+*/ 
 static void game_become_host(Paddle_t* paddle, Ball_t* ball, bool* is_host, bool* ball_in_play, 
                                 bool* ball_owned_by_me, bool* winner_led_on, GameState_t* state) 
 {
     *is_host = true;
-    communication_send_host_signal();   // function in communication.c
+    communication_send_host_signal();
     ball_init(ball, paddle);
     *ball_in_play = false;
-    *ball_owned_by_me = true;           // host starts with the ball
+    *ball_owned_by_me = true;       // Host starts with the ball      
     *winner_led_on = false;
     *state = STATE_SELECT_HOST;
-    pio_output_low(HOST_LED_PIO);       // turn off LED
+    pio_output_low(HOST_LED_PIO);      
 }
 
-/* Detect if the other board has sent a host signal */
+/**
+ * @brief Detect if the opponent has become the host. 
+ * 
+ * @param is_host Pointer to host flag.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param state Pointer to current game state.
+ * */
 static void game_detect_opponent_host(bool* is_host, bool* ball_owned_by_me, GameState_t* state)
 {
     if (!(*is_host) && communication_receive_host_signal()) {
@@ -74,6 +110,14 @@ static void game_detect_opponent_host(bool* is_host, bool* ball_owned_by_me, Gam
     }
 }
 
+/**
+ * @brief Handle the host serving the ball to start the game.
+ *
+ * @param ball Pointer to ball structure.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param state Pointer to current game state.
+ */
 static void game_handle_serve(Ball_t* ball, bool* ball_in_play,
                               bool* ball_owned_by_me, GameState_t* state)
 {
@@ -83,11 +127,18 @@ static void game_handle_serve(Ball_t* ball, bool* ball_in_play,
     *state = STATE_PLAYING;
 }
 
-/* Handle waiting to receive the served ball from the host */
+/**
+ * @brief Handle the client waiting to receive the served ball.
+ *
+ * @param ball Pointer to ball structure.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param state Pointer to current game state.
+ */
 static void game_handle_wait_serve(Ball_t* ball,bool* ball_owned_by_me,bool* ball_in_play, GameState_t* state)
 {
     uint8_t recv = communication_receive_ball(ball);
-    if (recv == 1) {                 // Valid ball received
+    if (recv == 1) {                 // Valid ball received 
         *ball_owned_by_me = true;
         *ball_in_play = true;
         *state = STATE_PLAYING;
@@ -95,15 +146,22 @@ static void game_handle_wait_serve(Ball_t* ball,bool* ball_owned_by_me,bool* bal
 }
 
 
-/* Handle all ball updates when this board owns the ball */
+/**
+ * @brief Handle local ball updates and communication when this board owns the ball.
+ *
+ * @param ball Pointer to ball structure.
+ * @param paddle Pointer to paddle structure.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param winner_led_on Pointer to winner LED flag.
+ * @param state Pointer to current game state.
+ */
 static void game_handle_local_ball(Ball_t* ball, Paddle_t* paddle, bool* ball_in_play, bool* ball_owned_by_me,
                                    bool* winner_led_on, GameState_t* state)
 {
-    // 1. Check paddle collision
     if (check_paddle_hit(ball, paddle)) {
-        // already bounced inside check_paddle_hit()
+        // Bounce handled inside check_paddle_hit()
     }
-    // 2. Missed paddle or out of bounds
     else if (check_miss(ball, paddle) || ball->x >= TINYGL_WIDTH) {
         communication_send_loss();
         *ball_in_play = false;
@@ -112,12 +170,9 @@ static void game_handle_local_ball(Ball_t* ball, Paddle_t* paddle, bool* ball_in
         *winner_led_on = false;
         return;
     }
-
-    // 3. Move and bounce
     ball_move(ball);
     check_side_wall_bounce(ball);
 
-    // 4. Transfer to opponent
     if (ball->x < 0) {
         communication_send_ball(ball);
         *ball_owned_by_me = false;
@@ -125,23 +180,35 @@ static void game_handle_local_ball(Ball_t* ball, Paddle_t* paddle, bool* ball_in
     }
 }
 
-/* Handle waiting for a ball or win signal from the opponent */
+/**
+ * @brief Handle updates when waiting for a ball or win signal from the opponent.
+ *
+ * @param ball Pointer to ball structure.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param winner_led_on Pointer to winner LED flag.
+ * @param state Pointer to current game state.
+ */
 static void game_handle_remote_ball(Ball_t* ball, bool* ball_owned_by_me, bool* ball_in_play, 
                                     bool* winner_led_on, GameState_t* state)
 {
     uint8_t comm_result = communication_receive_ball(ball);
 
-    if (comm_result == 1) {              // received ball
+    if (comm_result == 1) {
         *ball_owned_by_me = true;
         *ball_in_play = true;
-    } else if (comm_result == 2) {       // opponent missed
+    } else if (comm_result == 2) {
         *ball_in_play = false;
         *state = STATE_GAME_OVER;
         *winner_led_on = true;
     }
 }
 
-/* Display the winner LED based on who won */
+/**
+ * @brief Display the winner LED (blue) depending on the outcome.
+ *
+ * @param winner_on Boolean indicating if LED should be ON.
+ */
 static void display_winner_led(bool winner_on)
 {
     if (winner_on)
@@ -150,7 +217,18 @@ static void display_winner_led(bool winner_on)
         pio_output_low(HOST_LED_PIO);
 }
 
-/* Reset the game state, paddle, and ball after game over */
+/**
+ * @brief Reset the game after a round ends.
+ *
+ * @param paddle Pointer to paddle structure.
+ * @param ball Pointer to ball structure.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param tick Pointer to tick counter.
+ * @param winner_led_on Pointer to winner LED flag.
+ * @param is_host Pointer to host flag.
+ * @param state Pointer to current game state.
+ */
 static void game_reset(Paddle_t* paddle, Ball_t* ball,
                        bool* ball_in_play, bool* ball_owned_by_me,
                        uint16_t* tick, bool* winner_led_on,
@@ -167,6 +245,14 @@ static void game_reset(Paddle_t* paddle, Ball_t* ball,
     *state = STATE_INIT;
 }
 
+/**
+ * @brief Draw paddle and ball on the LED matrix display.
+ *
+ * @param paddle Pointer to paddle structure.
+ * @param ball Pointer to ball structure.
+ * @param ball_in_play Boolean indicating if the ball is active.
+ * @param ball_owned_by_me Boolean indicating if the local board owns the ball.
+ */
 static void game_draw(const Paddle_t* paddle, const Ball_t* ball, bool ball_in_play, bool ball_owned_by_me)
 {
     paddle_draw(paddle);
@@ -177,6 +263,11 @@ static void game_draw(const Paddle_t* paddle, const Ball_t* ball, bool ball_in_p
     tinygl_update();
 }
 
+/**
+ * @brief Main entry point for the Pong game.
+ *
+ * Handles game states, user input, ball updates, and board communication.
+ */
 int main(void)
 {
     game_system_init();
@@ -186,7 +277,7 @@ int main(void)
 
     game_objects_init(&paddle, &ball);
 
-    // Configure host LED (blue) as output and ensure OFF initially
+    /* Configure blue LED as output and turn it off initially */
     pio_config_set(HOST_LED_PIO, PIO_OUTPUT_LOW);
 
     GameState_t state = STATE_INIT;
@@ -213,7 +304,6 @@ int main(void)
                 break;
 
             case STATE_SELECT_HOST:
-                // Serve the ball when host presses WEST
                 if (is_host && navswitch_push_event_p(NAVSWITCH_WEST)) {
                     game_handle_serve(&ball, &ball_in_play, &ball_owned_by_me, &state);
                 }

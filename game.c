@@ -5,10 +5,9 @@
  *      Luke Stoltenberg (lst143)
  *      Sam Rakthong (tra86)
  * @brief Main game logic and state control for the Pong game.
- *
- * This module manages the overall game flow, including state transitions,
- * paddle and ball updates, player input, and IR communication between UCFK4
- * boards. It handles host selection, serving, scoring, and round resets.
+ *        This module manages the overall game flow, including state transitions,
+ *        paddle and ball updates, player input, and IR communication between UCFK4
+ *        boards. It handles host selection, serving, scoring, and round resets.
  */
 
 #include "system.h"

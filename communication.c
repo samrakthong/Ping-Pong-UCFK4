@@ -10,6 +10,12 @@
 
 #include "communication.h"
 
+// Constants
+
+#define COMM_NO_BALL 0
+#define COMM_BALL_READY 1
+#define COMM_GAME_OVER 2
+
 static char encode_ball(int8_t dy, int8_t y)
 {
     return (char)(((dy + 1) * 10) + y);
@@ -35,13 +41,13 @@ void communication_send_ball(Ball_t* ball)
 uint8_t communication_receive_ball(Ball_t* ball)
 {
     if (!ir_uart_read_ready_p()) {
-        return 0;  // Nothing to read
+        return COMM_NO_BALL;  // Nothing to read
     }
 
     char data = ir_uart_getc();
 
     if (data == COMM_END_GAME) {
-        return 2;  // End game
+        return COMM_GAME_OVER;  // End game
     } else {
         int8_t dy, y;
         decode_ball(data, &dy, &y);
@@ -52,7 +58,7 @@ uint8_t communication_receive_ball(Ball_t* ball)
         ball->dx = 1;
         ball->dy = -dy;  
 
-        return 1;  // New ball received
+        return COMM_BALL_READY;  // New ball received
     }
 }
 

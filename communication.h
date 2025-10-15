@@ -1,7 +1,8 @@
 /**
  * @file communication.h
- * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief IR communication module for Pong game.
  *
  * Provides functions for sending and receiving ball data,

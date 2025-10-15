@@ -1,7 +1,9 @@
 /**
  * @file paddle.h
  * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143) Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief Implements paddle control and rendering for the Pong game.
  */
 

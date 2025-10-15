@@ -1,7 +1,9 @@
 /**
  * @file ball.h
  * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief Handles ball position, movement, and direction updates for the Pong game.
  *
  * Provides functions to initialise, move, draw and start serving the ball.

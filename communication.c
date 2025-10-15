@@ -1,7 +1,9 @@
 /**
  * @file communication.c
  * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief Implements IR communication for Pong game.
  *
  * Handles encoding and transmission of ball data, host identification,

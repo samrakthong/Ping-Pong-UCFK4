@@ -1,7 +1,9 @@
 /**
  * @file collision.h
  * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief Collision detection and response for Pong game.
  *
  * Provides functions to handle ball collisions with paddles and walls,

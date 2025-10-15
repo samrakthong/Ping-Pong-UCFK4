@@ -1,7 +1,9 @@
 /**
  * @file collision.c
  * @date 14 October 2025
- * @authors Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
  * @brief Implements ball–paddle and ball–wall collision logic for Pong game.
  */
 #include "collision.h"

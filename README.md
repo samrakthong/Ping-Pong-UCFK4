@@ -5,11 +5,23 @@
 
 ---
 
-## 🎮 How to Play
+## Prerequisites
+1. Access to a C compiler.
+2. Access to a UCFK4.
+3. Access to the UCFK4 repository for the drivers, apps, and other necessary files.
 
+## How to compile
+1. Navigate to the folder Group_339 folder.
+2. Ensure that the UCFK4 is plugged in and the Green power LED is on.
+3. Open up a terminal and type:
+    Make program
+4. Align the IR receiver and IR emitter with your opponents UCFK4 and start the game. 
+
+## How to Play
 This is a **two-player Pong-style game** played using two UCFK4 boards with infrared communication.
 
 ### Setup
+1. Navigate to the correct folder
 1. Flash the program to both UCFK4 boards.  
 2. Power both boards using USB or battery.  
 3. Place them facing each other so the IR transmitters align.  
@@ -27,7 +39,7 @@ This is a **two-player Pong-style game** played using two UCFK4 boards with infr
 
 ---
 
-## ⚙️ Controls Summary
+## Controls Summary
 
 | Action | Control |
 |--------|----------|
@@ -39,7 +51,7 @@ This is a **two-player Pong-style game** played using two UCFK4 boards with infr
 
 ---
 
-## 💡 Notes
+## Notes
 
 - Ensure the boards are within a few centimetres of each other for reliable IR communication.  
 - Avoid taking photos or videos during gameplay, as phone cameras can interfere with IR signals.  
@@ -47,7 +59,7 @@ This is a **two-player Pong-style game** played using two UCFK4 boards with infr
 
 ---
 
-## 🤖 AI Statement of Use
+## AI Statement of Use
 
 ChatGPT was used to assist with:
 - Comment formatting and documentation style.  
@@ -59,7 +71,7 @@ All game logic, testing, debugging, and final implementation were completed by *
 
 ---
 
-## 🧩 Repository Contents
+## Repository Contents
 
 Makefile
 game.c

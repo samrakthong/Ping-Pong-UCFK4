@@ -1,9 +1,15 @@
-/*
-Names:
-Luke Stoltenberg, Sam Rakthong
-Usernames: lst143, tra86
-Date: 27/9/2025
-*/
+/**
+ * @file game.c
+ * @date 14 October 2025
+ * @authors
+ *      Luke Stoltenberg (lst143)
+ *      Sam Rakthong (tra86)
+ * @brief Main game logic and state control for the Pong game.
+ *
+ * This module coordinates all gameplay logic, including game state transitions,
+ * player input handling, ball and paddle updates, and IR communication between
+ * UCFK4 boards. It manages host selection, serves, scoring, and game resets.
+ */
 
 #include "system.h"
 #include "navswitch.h"

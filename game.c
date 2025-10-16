@@ -175,7 +175,7 @@ static void game_handle_local_ball(Ball_t* ball, Paddle_t* paddle, bool* ball_in
                                    bool* winner_led_on, GameState_t* state)
 {
     if (check_paddle_hit(ball, paddle)) {
-        // Bounce handled inside check_paddle_hit()
+    // Bounce handled inside check_paddle_hit()
     } else if (check_miss(ball, paddle) || ball->x >= TINYGL_WIDTH) {
         communication_send_loss();
         *ball_in_play = false;

@@ -10,11 +10,11 @@
 2. Access to a UCFK4.
 3. Access to the UCFK4 repository for the drivers, apps, and other necessary files.
 
-## How to compile
+## How to Compile and Flash 
 1. Navigate to the folder Group_339 folder.
 2. Ensure that the UCFK4 is plugged in and the Green power LED is on.
-3. Open up a terminal and type:
-    Make program
+3. To compile and flash the game to the board, type:
+    make program
 4. Align the IR receiver and IR emitter with your opponents UCFK4 and start the game. 
 
 ## How to Play

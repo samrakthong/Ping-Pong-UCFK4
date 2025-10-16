@@ -17,7 +17,10 @@
 
 /**
  * @brief Encodes ball direction and position into a single byte.
- * 
+ *        Combines dy (-1, 0, 1) and y (0–6) into a single char for compact
+ *        IR transmission. The tens digit stores dy (shifted by +1), and the 
+ *        ones digit stores y.
+ *
  * @param dy Ball vertical velocity.
  * @param y Ball vertical position.
  * 
@@ -30,6 +33,7 @@ static char encode_ball(int8_t dy, int8_t y)
 
 /**
  * @brief Decodes a byte into ball direction and position.
+ *        Extracts dy and y from the tens and ones digits of the encoded value.
  * 
  * @param data Encoded ball data.
  * @param dy Pointer to store ball vertical velocity.

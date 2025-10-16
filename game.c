@@ -225,6 +225,7 @@ static void game_handle_remote_ball(Ball_t* ball, bool* ball_owned_by_me, bool* 
 
 /**
  * @brief Controls the blue LED to indicate a win.
+ * 
  * @param winner_on Boolean indicating whether to light the LED.
  */
 static void display_winner_led(bool winner_on)

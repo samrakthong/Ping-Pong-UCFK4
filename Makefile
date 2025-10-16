@@ -1,5 +1,5 @@
 # File:   Makefile
-# Author: Your Names and Usercodes Here
+# Author: Luke Stoltenberg (lst143), Sam Rakthong (tra86)
 # Date:   15 October 2025
 # Descr:  Makefile for compiling, linking, cleaning, and programming
 #         the Pong game on the UCFK4 board (ATmega32u2).

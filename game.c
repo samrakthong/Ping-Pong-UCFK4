@@ -237,6 +237,15 @@ static void display_winner_led(bool winner_on)
 
 /**
  * @brief Resets the game state for a new round.
+ *  
+ * @param paddle Pointer to paddle structure.
+ * @param ball Pointer to ball structure.
+ * @param ball_in_play Pointer to ball-in-play flag.
+ * @param ball_owned_by_me Pointer to ownership flag.
+ * @param tick Pointer to tick counter.
+ * @param winner_led_on Pointer to winner LED flag.
+ * @param is_host Pointer to host flag.
+ * @param state Pointer to current game state.
  */
 static void game_reset(Paddle_t* paddle, Ball_t* ball,
                        bool* ball_in_play, bool* ball_owned_by_me,
@@ -256,6 +265,12 @@ static void game_reset(Paddle_t* paddle, Ball_t* ball,
 
 /**
  * @brief Draws the paddle and ball to the LED matrix display.
+ * 
+ * @param paddle Pointer to paddle structure.
+ * @param ball Pointer to ball structure.
+ * @param ball_in_play Boolean indicating if the ball is active.
+ * @param ball_owned_by_me Boolean indicating if the local board owns the ball.
+
  */
 static void game_draw(const Paddle_t* paddle, const Ball_t* ball, bool ball_in_play, bool ball_owned_by_me)
 {
@@ -272,7 +287,7 @@ static void game_draw(const Paddle_t* paddle, const Ball_t* ball, bool ball_in_p
  * -------------------------------------------------------------------------- */
 
 /**
- * @brief Entry point for the Pong game.
+ * @brief Main entry point for the Pong game.
  *
  * Coordinates all game states, player input, and inter-board communication.
  */

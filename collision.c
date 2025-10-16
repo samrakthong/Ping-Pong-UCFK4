@@ -45,7 +45,7 @@ void check_side_wall_bounce(Ball_t* ball)
 uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle)
 {
     if (ball->x == (paddle->x - 1)) {
-        // Top wall corner
+        // Side wall edge case
         if ((ball->y == 0 && paddle->y <= 1) ||
             (ball->y == (TINYGL_HEIGHT - 1) && paddle->y >= (TINYGL_HEIGHT - 2))) {
             ball->dx = -ball->dx;
@@ -56,13 +56,13 @@ uint8_t check_paddle_hit(Ball_t* ball, Paddle_t* paddle)
             ball->dy = 0;
             return 1;
         }
-        // Upper hit
+        // North hit
         else if (ball->y == (paddle->y - 1)) {
             ball->dx = -ball->dx;
             ball->dy = -1;
             return 1;
         }
-        // Lower hit
+        // South hit
         else if (ball->y == (paddle->y + 1)) {
             ball->dx = -ball->dx;
             ball->dy = 1;

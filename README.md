@@ -1,7 +1,7 @@
 # ENCE260 UCFK4 ASSIGNMENT – PONG
 
 **Authors:** Luke Stoltenberg (lst143) and Sam Rakthong (tra86)  
-**Date:** October 2025  
+**Date:** 15 October 2025  
 
 ---
 

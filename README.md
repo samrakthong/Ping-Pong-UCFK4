@@ -53,7 +53,7 @@ This is a **two-player Pong-style game** played using two UCFK4 boards with infr
 
 ## Important Notes
 
-- Only one player should press the NAVSWITCH PUSH to becoe host.
+- Only one player should press the NAVSWITCH PUSH to become host.
 - Ensure the boards are within a few centimetres of each other for reliable IR communication.  
 - Avoid taking photos or videos during gameplay, as phone cameras can interfere with IR signals.  
 - For best results, play in a dimly lit room to reduce ambient light interference.  

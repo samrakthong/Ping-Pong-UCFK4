@@ -1,17 +1,19 @@
-# File:   Makefile
-# Author: Luke Stoltenberg (lst143), Sam Rakthong (tra86)
-# Date:   15 October 2025
-# Descr:  Makefile for compiling, linking, cleaning, and programming
-#         the Pong game on the UCFK4 board (ATmega32u2).
+# File:    Makefile
+# Authors: Luke Stoltenberg (lst143), Sam Rakthong (tra86)
+# Date:    15 October 2025
+# Description:  
+#		   Makefile for compiling, linking, cleaning, and programming
+#          the Pong game on the UCFK4 board (ATmega32u2).
 #
-#         Targets:
-#         - all:      Build the complete game executable (game.out)
-#         - clean:    Remove all object files, hex files, and output files
-#         - program:  Flash the game.hex to the ATmega32u2 board via dfu-programmer
+#          Targets:
+#          - all:      Build the complete game executable (game.out)
+#          - clean:    Remove all object files, hex files, and output files
+#          - program:  Flash the game.hex to the ATmega32u2 board via dfu-programmer
 #
 # Notes:
 # - Uses avr-gcc for compilation and avr-objcopy for generating .hex files
 # - Includes all dependencies for drivers, utils, and game source files
+
 
 # Compiler and Tools
 CC = avr-gcc
